@@ -4,6 +4,8 @@ const SPRITE_SIZE = 64;
 const MAX_DEVICE_PIXEL_RATIO = 2;
 const MAX_FRAME_SECONDS = 0.05;
 const RESPAWN_MARGIN_PX = 40;
+const SCATTER_MS = 1500;
+const SCATTER_DRAG = 2.6;
 const TAU = Math.PI * 2;
 
 export const PARTICLE_BUDGETS = {
@@ -13,7 +15,7 @@ export const PARTICLE_BUDGETS = {
   },
   welcome: {
     light: { orbs: 26, sparkles: 20, waves: 0 },
-    full: { orbs: 42, sparkles: 80, waves: 3 },
+    full: { orbs: 42, sparkles: 80, waves: 0 },
   },
 };
 
@@ -96,13 +98,13 @@ const createGlowSprite = (stops) => {
 const createSprites = () => ({
   orb: createGlowSprite([
     [0, 'rgba(255,255,255,1)'],
-    [0.2, 'rgba(200,225,255,0.6)'],
-    [1, 'rgba(160,200,255,0)'],
+    [0.2, 'rgba(216,180,254,0.7)'],
+    [1, 'rgba(168,85,247,0)'],
   ]),
   sparkle: createGlowSprite([
     [0, 'rgba(255,255,255,1)'],
-    [0.35, 'rgba(225,240,255,0.85)'],
-    [1, 'rgba(180,215,255,0)'],
+    [0.35, 'rgba(233,213,255,0.9)'],
+    [1, 'rgba(192,132,252,0)'],
   ]),
 });
 
@@ -142,6 +144,9 @@ const createLayer = (scene) => {
   let activeLevel = null;
   let isRunning = false;
   let lastFrameAt = 0;
+  let scatterAt = 0;
+  let scatterOrbs = [];
+  let scatterSparkles = [];
 
   const resize = () => {
     const pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_DEVICE_PIXEL_RATIO);
@@ -169,27 +174,52 @@ const createLayer = (scene) => {
     const frameSeconds = Math.min(MAX_FRAME_SECONDS, (time - lastFrameAt) / 1000 || 0);
     const seconds = time / 1000;
     lastFrameAt = time;
-    orbs = orbs.map((orb) => respawnOrMove(orb, frameSeconds, createOrb));
-    sparkles = sparkles.map((sparkle) => respawnOrMove(sparkle, frameSeconds, createSparkle));
+    let scatterFade = 1;
+    if (scatterAt) {
+      const elapsed = time - scatterAt;
+      if (elapsed >= SCATTER_MS) {
+        stop();
+        return;
+      }
+      scatterFade = (1 - elapsed / SCATTER_MS) ** 1.2;
+      const decay = Math.exp(-SCATTER_DRAG * frameSeconds);
+      for (const point of [...scatterOrbs, ...scatterSparkles]) {
+        point.x += point.vx * frameSeconds;
+        point.y += point.vy * frameSeconds;
+        point.vx *= decay;
+        point.vy *= decay;
+      }
+    } else {
+      orbs = orbs.map((orb) => respawnOrMove(orb, frameSeconds, createOrb));
+      sparkles = sparkles.map((sparkle) => respawnOrMove(sparkle, frameSeconds, createSparkle));
+    }
     context.clearRect(0, 0, width, height);
     context.globalCompositeOperation = 'lighter';
-    for (const wave of waves) drawWave(context, wave, width, height, seconds);
-    for (const orb of orbs) {
-      context.globalAlpha = calculateOrbAlpha(orb, seconds);
-      drawSprite(context, sprites.orb, calculateOrbX(orb, seconds), orb.y, orb.radius);
-    }
-    for (const sparkle of sparkles) {
-      const alpha = calculateTwinkle(sparkle, seconds);
-      if (alpha < 0.01) continue;
+    if (!scatterAt) for (const wave of waves) drawWave(context, wave, width, height, seconds);
+    orbs.forEach((orb, index) => {
+      const point = scatterAt ? scatterOrbs[index] : null;
+      context.globalAlpha = calculateOrbAlpha(orb, seconds) * scatterFade;
+      drawSprite(
+        context,
+        sprites.orb,
+        point ? point.x : calculateOrbX(orb, seconds),
+        point ? point.y : orb.y,
+        orb.radius,
+      );
+    });
+    sparkles.forEach((sparkle, index) => {
+      const point = scatterAt ? scatterSparkles[index] : null;
+      const alpha = calculateTwinkle(sparkle, seconds) * scatterFade;
+      if (alpha < 0.01) return;
       context.globalAlpha = alpha;
       drawSprite(
         context,
         sprites.sparkle,
-        calculateSparkleX(sparkle, seconds),
-        sparkle.y,
+        point ? point.x : calculateSparkleX(sparkle, seconds),
+        point ? point.y : sparkle.y,
         sparkle.radius * 3,
       );
-    }
+    });
     context.globalCompositeOperation = 'source-over';
     context.globalAlpha = 1;
     requestAnimationFrame(drawFrame);
@@ -217,6 +247,9 @@ const createLayer = (scene) => {
     if (level !== activeLevel || !orbs.length) populate(budget);
     activeLevel = level;
     if (isRunning) return;
+    scatterAt = 0;
+    scatterOrbs = [];
+    scatterSparkles = [];
     isRunning = true;
     requestAnimationFrame((time) => {
       lastFrameAt = time;
@@ -224,14 +257,40 @@ const createLayer = (scene) => {
     });
   };
 
+  /* Quick outward burst with easing, then the layer clears itself. */
+  const disperse = () => {
+    if (!isRunning || scatterAt) return;
+    const seconds = lastFrameAt / 1000;
+    const centerX = width / 2;
+    const centerY = height / 2;
+    const pointFor = (x, y, strength) => {
+      const angle = Math.atan2(y - centerY, x - centerX) + randomBetween(-0.6, 0.6);
+      const speed = randomBetween(280, 680) * strength;
+      return {
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 50,
+      };
+    };
+    scatterOrbs = orbs.map((orb) => pointFor(calculateOrbX(orb, seconds), orb.y, 1));
+    scatterSparkles = sparkles.map((sparkle) =>
+      pointFor(calculateSparkleX(sparkle, seconds), sparkle.y, 1.35),
+    );
+    scatterAt = lastFrameAt || performance.now();
+  };
+
   const stop = () => {
     isRunning = false;
+    scatterAt = 0;
+    scatterOrbs = [];
+    scatterSparkles = [];
     if (!canvas) return;
     context.clearRect(0, 0, width, height);
     canvas.style.display = 'none';
   };
 
-  return { bind, start, stop };
+  return { bind, start, stop, disperse };
 };
 
 const backgroundLayer = createLayer('background');
@@ -245,6 +304,8 @@ export const initParticles = () => {
 export const startParticles = (level = 'full') => backgroundLayer.start(level);
 
 export const stopParticles = () => backgroundLayer.stop();
+
+export const disperseParticles = () => backgroundLayer.disperse();
 
 export const startWelcomeParticles = (level = 'full') => welcomeLayer.start(level);
 

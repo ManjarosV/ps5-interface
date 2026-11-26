@@ -1,0 +1,419 @@
+/* ==========================================================================
+   PS5 reference correction — neutral system UI.
+   Loaded last: overrides the older purple/cyan "console fantasy" layer.
+   Reference: PS5 home has a near-black palette, small tiles in the top-left,
+   a mostly empty lower area, and a "X Jogar" chip at the bottom-left.
+   ========================================================================== */
+:root {
+  --ps5-blue: #0070cc;
+  --accent: #0070cc;
+  --bg: #050507;
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-strong: rgba(255, 255, 255, 0.105);
+  --line: rgba(255, 255, 255, 0.1);
+}
+html, body { background: var(--bg); font-weight: 300; }
+
+/* Background: the game art supplies the color; the chrome stays neutral. */
+.bg-layer { filter: saturate(0.95) contrast(1.02); }
+.bg-shade,
+body.has-bg-art .bg-shade {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.06) 66%, rgba(0,0,0,.2) 100%),
+    linear-gradient(0deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,0) 42%),
+    linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 26%);
+}
+.bg-shade::before { display: none; }
+body.view-library .bg-shade,
+body.view-settings .bg-shade,
+body.view-media .bg-shade,
+body.view-collections .bg-shade,
+body.view-trophies .bg-shade { background: rgba(5, 5, 7, 0.86); }
+.bg-layer.wallpaper-shader {
+  background-image:
+    radial-gradient(ellipse 58% 68% at 72% 32%, hsl(214 45% 32% / .3), transparent 68%),
+    radial-gradient(ellipse 46% 58% at 20% 76%, hsl(220 35% 22% / .26), transparent 70%),
+    linear-gradient(135deg, #0b0d12 0%, #050507 56%, #020203 100%);
+}
+
+/* Boot/login: black stage, PS logo, neutral glow. */
+/* Welcome: vivid purple stage, logo-free, profile below the text. */
+#welcome {
+  background:
+    radial-gradient(ellipse 80% 68% at 50% 92%, rgba(138, 43, 226, .55) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 45% at 50% 10%, rgba(76, 29, 149, .45) 0%, transparent 68%),
+    radial-gradient(ellipse 40% 30% at 75% 35%, rgba(168, 85, 247, .18) 0%, transparent 60%),
+    linear-gradient(180deg, #1a0b2e 0%, #120824 45%, #080312 100%);
+}
+.welcome-avatar { box-shadow: 0 0 0 4px #fff, 0 0 50px rgba(255,255,255,.28); }
+.brand-mark { filter: drop-shadow(0 0 8px rgba(255,255,255,.25)); }
+.boot-mark { filter: drop-shadow(0 0 22px rgba(255,255,255,.35)); }
+@keyframes psBootPulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+/* Top bar: white focus indicator, no cyan/violet lighting. */
+.tab.active::after { background: #fff; box-shadow: none; }
+body.nav-icons .tab.active::before { background: #fff; box-shadow: none; }
+.icon-btn.focused, .icon-btn:hover { background: rgba(255,255,255,.1); }
+.avatar {
+  background: linear-gradient(135deg, #2b313c, #12151c);
+  box-shadow: 0 0 0 2px rgba(255,255,255,.22);
+}
+
+/* Home: small tiles top-left, subtle white halo, empty lower area. */
+#row-wrap { height: 202px; padding-top: 12px; }
+.tile { border-radius: 10px; box-shadow: 0 10px 26px rgba(0,0,0,.5); }
+#row.focused .tile.sel {
+  outline: calc(3px / var(--s, 1)) solid rgba(255,255,255,.95);
+  outline-offset: calc(5px / var(--s, 1));
+  box-shadow:
+    0 0 0 calc(2px / var(--s, 1)) rgba(255,255,255,.7),
+    0 0 calc(26px / var(--s, 1)) calc(6px / var(--s, 1)) rgba(255,255,255,.28),
+    0 18px 40px rgba(0,0,0,.6);
+  animation: none;
+}
+#hero { justify-content: flex-start; padding-bottom: 36px; }
+.hero-meta { margin-bottom: auto; font-size: 16px; }
+.hero-actions { margin-top: auto; align-self: flex-start; }
+#view-home .hero-cards { display: none; }
+#home-empty h1 { font-weight: 300; }
+.chip { background: transparent; height: 32px; }
+.chip.active { background: rgba(255,255,255,.14); color: #fff; }
+
+/* The real PS5 action chip: small white pill, X glyph, bottom-left. */
+.btn-play {
+  height: 36px;
+  min-width: 0;
+  padding: 0 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.16);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+}
+.btn-play .glyph { width: 20px; height: 20px; }
+.btn-play.focused, .btn-play:hover {
+  background: #fff;
+  color: #000;
+  box-shadow: none;
+  transform: none;
+}
+.btn-play.focused .glyph, .btn-play:hover .glyph { filter: invert(1); }
+.btn-round {
+  width: 36px; height: 36px; padding: 9px; border-radius: 50%;
+  background: rgba(255,255,255,.1);
+}
+.btn-round.focused, .btn-round:hover { background: rgba(255,255,255,.24); transform: none; }
+
+/* Library: neutral spotlight, square tiles, light typography. */
+.lib-side h2, .set-side h2 { font-weight: 300; }
+.side-item.active { font-weight: 400; }
+.lib-title { font-weight: 300; }
+#lib-grid { gap: 24px 20px; }
+.gcard .art { border-radius: 10px; }
+.gcard.focusable::after { border-radius: 14px; }
+.gcard.focused .art { transform: none; }
+
+/* Panels: shallower radius, neutral surfaces. */
+.modal {
+  border-radius: 18px;
+  background: rgba(12,13,16,.94);
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 24px 70px rgba(0,0,0,.7);
+}
+.menu-item.focused, .menu-item:hover { background: rgba(255,255,255,.12); }
+.modal.control-center { border-radius: 18px; }
+.modal.control-center .menu-item { border-radius: 12px; }
+.modal.control-center .menu-item .ico { color: #fff; }
+.modal.control-center .menu-item.focused,
+.modal.control-center .menu-item:hover { background: rgba(255,255,255,.14); }
+.modal.quick-menu {
+  border-radius: 18px;
+  background: rgba(12,13,16,.96);
+  box-shadow: 0 30px 80px rgba(0,0,0,.75);
+}
+.qm-head > img, .qm-head > span { background: rgba(255,255,255,.05); color: #fff; border-radius: 12px; }
+.qm-k { color: var(--fg-dim); letter-spacing: .1em; }
+.qm-pad:hover, .qm-pad.focused {
+  background: rgba(255,255,255,.14);
+  border-color: rgba(255,255,255,.25);
+}
+.qm-pad-num { color: var(--fg-dim); }
+.qm-actions .menu-item { border-radius: 12px; }
+.media-tile .ico, .media-recent .media-item .ico { color: #fff; }
+.media-tile.focused, .media-tile:hover {
+  background: linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+}
+.media-recent .media-item.focused,
+.media-recent .media-item:hover { background: rgba(255,255,255,.14); }
+
+/* ==========================================================================
+   PS5 reference correction — background treatment and motion.
+   Sampled reference: top-left #181c25, center-right #758798, bottom ~#000105.
+   In other words: cool blue-gray, left side heavily darkened, bottom black,
+   no warm/saturated game art showing through unchecked.
+   ========================================================================== */
+
+/* Real game art: cool, desaturated and dimmed, like the PS5 dynamic backdrop. */
+/* PS5 never drifts the wallpaper: it only crossfades it (~300ms) with a
+   slight zoom settle when the highlighted game changes. */
+.bg-layer {
+  transform: scale(1.035);
+  transition:
+    opacity 0.3s var(--ease-soft),
+    transform 0.3s var(--ease-soft);
+}
+.bg-layer.show {
+  transform: scale(1);
+}
+/* Keep the game's own color vivid; only darken edges for UI readability. */
+.bg-layer.image {
+  filter: saturate(1.15) brightness(1.08) contrast(1.06);
+}
+.bg-shade,
+body.has-bg-art .bg-shade {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 5, 12, 0.72) 0%,
+      rgba(8, 6, 18, 0.45) 22%,
+      rgba(10, 8, 20, 0.08) 56%,
+      rgba(8, 6, 18, 0.12) 78%,
+      rgba(5, 5, 12, 0.38) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.78) 0%,
+      rgba(0, 0, 0, 0.28) 26%,
+      rgba(0, 0, 0, 0) 52%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 4, 16, 0.28) 0%,
+      rgba(8, 4, 16, 0) 24%
+    );
+}
+.bg-shade::before {
+  display: block;
+  inset: -10%;
+  background: radial-gradient(ellipse 55% 60% at 70% 30%, rgba(96, 126, 166, 0.14), transparent 70%);
+  animation: none;
+}
+
+/* No game selected: the PS5 default dark-blue star field. */
+.bg-layer:not(.image)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(220, 232, 255, 0.55), transparent 70%),
+    radial-gradient(1px 1px at 38% 12%, rgba(220, 232, 255, 0.4), transparent 70%),
+    radial-gradient(2px 2px at 62% 28%, rgba(220, 232, 255, 0.45), transparent 70%),
+    radial-gradient(1px 1px at 82% 16%, rgba(220, 232, 255, 0.5), transparent 70%),
+    radial-gradient(1px 1px at 28% 46%, rgba(220, 232, 255, 0.35), transparent 70%),
+    radial-gradient(2px 2px at 72% 54%, rgba(220, 232, 255, 0.35), transparent 70%),
+    radial-gradient(1px 1px at 48% 72%, rgba(220, 232, 255, 0.3), transparent 70%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Selection frame — only a steady white outline with a soft glow on all four
+   edges. No rotating halo, no lightspot, no lightwave, no infinite pulsing.
+   ========================================================================== */
+.focusable.focused::after,
+#focus-ring.show,
+#row.focused .tile.sel {
+  animation: none !important;
+}
+#boot .boot-logo .shape {
+  animation: none !important;
+  opacity: 0.88;
+}
+.focusable.focused::after,
+#focus-ring.show {
+  box-shadow:
+    0 0 16px rgba(255, 255, 255, 0.28),
+    inset 0 0 10px rgba(255, 255, 255, 0.12);
+}
+
+/* Basic shader-like glow around the four sides of the selected square. */
+#row.focused .tile.sel::before,
+#row.focused .tile.sel::after {
+  content: none !important;
+}
+#row.focused .tile.sel {
+  outline: calc(3px / var(--s, 1)) solid #fff;
+  outline-offset: calc(5px / var(--s, 1));
+  box-shadow:
+    0 0 0 calc(2px / var(--s, 1)) rgba(255, 255, 255, 0.55),
+    0 0 calc(22px / var(--s, 1)) calc(4px / var(--s, 1)) rgba(255, 255, 255, 0.22),
+    0 16px 36px rgba(0, 0, 0, 0.6);
+  animation: none !important;
+}
+
+/* Welcome: text first, profile revealed underneath, fluid one-shot. */
+.welcome-q {
+  font-size: 34px;
+  font-weight: 300;
+  letter-spacing: .01em;
+  margin-bottom: 42px;
+  text-shadow: 0 0 40px rgba(255, 244, 228, .18);
+  animation: ps5WelcomeText .7s cubic-bezier(.16,1,.3,1) both;
+}
+.welcome-avatar {
+  animation: ps5WelcomeReveal .8s cubic-bezier(.16,1,.3,1) .2s both !important;
+  box-shadow: 0 0 0 4px #fff, 0 0 60px rgba(255, 244, 228, .22);
+}
+.welcome-name {
+  animation: ps5WelcomeReveal .8s cubic-bezier(.16,1,.3,1) .32s both !important;
+}
+.welcome-press {
+  animation: ps5WelcomeText .7s cubic-bezier(.16,1,.3,1) .55s both !important;
+}
+@keyframes ps5WelcomeText {
+  from { opacity: 0; transform: translateY(-14px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes ps5WelcomeReveal {
+  from { opacity: 0; transform: translateY(20px) scale(.94); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ==========================================================================
+   Welcome → home handoff: the profile fades in place while the home row
+   builds underneath it. No loading dots, no separate curtain, no hard cut.
+   ========================================================================== */
+#welcome {
+  transition:
+    opacity 1.1s cubic-bezier(.22,.61,.36,1),
+    transform 1.1s cubic-bezier(.22,.61,.36,1),
+    filter 1.1s cubic-bezier(.22,.61,.36,1);
+}
+#welcome.leaving .welcome-avatar {
+  box-shadow: 0 0 0 4px #fff, 0 0 90px rgba(255, 244, 228, .35);
+  transition: box-shadow .22s ease, transform .22s cubic-bezier(.16,1,.3,1);
+  transform: scale(1.06);
+}
+#welcome.leaving .welcome-q,
+#welcome.leaving .welcome-name,
+#welcome.leaving .welcome-press {
+  opacity: .35;
+  transition: opacity .22s ease;
+}
+#welcome.out {
+  opacity: 0;
+  transform: scale(1.05);
+  filter: blur(10px);
+}
+
+/* Home entrance: one slow, continuous reveal timed with the boot fade.
+   Chrome, wallpaper color and tiles share the same easing so nothing snaps. */
+body.home-enter .bg-layer.show {
+  animation: ps5BgReveal 1400ms cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes ps5BgReveal {
+  from { filter: saturate(.35) brightness(.8); scale: 1.03; }
+  to { filter: saturate(.95) contrast(1.02) brightness(1); scale: 1; }
+}
+body.no-motion.home-enter .bg-layer.show { animation: none; }
+
+body.home-enter #topbar {
+  animation: ps5TopbarDrop 900ms cubic-bezier(.22,.61,.36,1) 40ms both;
+}
+@keyframes ps5TopbarDrop {
+  from { opacity: 0; translate: 0 -18px; filter: blur(3px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+body.home-enter #row-track .tile {
+  animation: ps5TileEnter 980ms cubic-bezier(.22,.61,.36,1) both;
+}
+body.home-enter #row-track .tile:nth-child(1) { animation-delay: 120ms; }
+body.home-enter #row-track .tile:nth-child(2) { animation-delay: 240ms; }
+body.home-enter #row-track .tile:nth-child(3) { animation-delay: 360ms; }
+body.home-enter #row-track .tile:nth-child(4) { animation-delay: 480ms; }
+body.home-enter #row-track .tile:nth-child(5) { animation-delay: 600ms; }
+body.home-enter #row-track .tile:nth-child(6) { animation-delay: 720ms; }
+body.home-enter #row-track .tile:nth-child(7) { animation-delay: 840ms; }
+body.home-enter #row-track .tile:nth-child(8) { animation-delay: 960ms; }
+body.home-enter #row-track .tile:nth-child(n+9) { animation-delay: 1080ms; }
+@keyframes ps5TileEnter {
+  from { opacity: 0; translate: 0 14px; scale: 0.92; filter: blur(2px); }
+  to { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+}
+body.home-enter #row-label,
+body.home-enter #chips {
+  animation: ps5FadeUp 900ms cubic-bezier(.22,.61,.36,1) 200ms both;
+}
+body.home-enter #hero {
+  animation: ps5FadeUp 1100ms cubic-bezier(.22,.61,.36,1) 420ms both;
+}
+@keyframes ps5FadeUp {
+  from { opacity: 0; translate: 0 12px; filter: blur(3px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+/* Launch: every element disappears on its own beat before the black handoff. */
+body.home-launch #row-track .tile {
+  animation: ps5LaunchTileOut 620ms cubic-bezier(.45,0,.75,.35) both;
+}
+body.home-launch #row-track .tile:nth-child(1) { animation-delay: 0ms; }
+body.home-launch #row-track .tile:nth-child(2) { animation-delay: 150ms; }
+body.home-launch #row-track .tile:nth-child(3) { animation-delay: 300ms; }
+body.home-launch #row-track .tile:nth-child(4) { animation-delay: 450ms; }
+body.home-launch #row-track .tile:nth-child(5) { animation-delay: 600ms; }
+body.home-launch #row-track .tile:nth-child(6) { animation-delay: 750ms; }
+body.home-launch #row-track .tile:nth-child(7) { animation-delay: 900ms; }
+body.home-launch #row-track .tile:nth-child(8) { animation-delay: 1050ms; }
+body.home-launch #row-track .tile:nth-child(n+9) { animation-delay: 1200ms; }
+@keyframes ps5LaunchTileOut {
+  from { opacity: 1; scale: 1; translate: 0 0; filter: blur(0); }
+  to { opacity: 0; scale: .72; translate: 0 -30px; filter: blur(5px); }
+}
+body.home-launch #row-wrap {
+  animation: ps5LaunchRowClose 450ms cubic-bezier(.45,0,.75,.35) 1250ms both;
+}
+@keyframes ps5LaunchRowClose {
+  from { height: 202px; padding-top: 12px; opacity: 1; }
+  to { height: 0; padding-top: 0; opacity: 0; }
+}
+body.home-launch #row-label { animation: ps5LaunchFadeOut 560ms ease-in 0ms both; }
+body.home-launch #chips { animation: ps5LaunchFadeOut 560ms ease-in 200ms both; }
+body.home-launch #hero { animation: ps5LaunchFadeOut 560ms ease-in 400ms both; }
+body.home-launch #topbar { animation: ps5LaunchFadeOut 560ms ease-in 600ms both; }
+@keyframes ps5LaunchFadeOut {
+  from { opacity: 1; translate: 0 0; filter: blur(0); }
+  to { opacity: 0; translate: 0 -10px; filter: blur(4px); }
+}
+body.no-motion.home-launch #row-track .tile,
+body.no-motion.home-launch #row-wrap,
+body.no-motion.home-launch #row-label,
+body.no-motion.home-launch #chips,
+body.no-motion.home-launch #hero,
+body.no-motion.home-launch #topbar {
+  animation: none;
+}
+
+/* Non-home views stay flat and neutral, never game art. */
+body.view-library .bg-shade,
+body.view-settings .bg-shade,
+body.view-media .bg-shade,
+body.view-collections .bg-shade,
+body.view-trophies .bg-shade {
+  background: rgba(5, 7, 12, 0.92);
+}
+body.view-library .bg-shade::before,
+body.view-settings .bg-shade::before,
+body.view-media .bg-shade::before,
+body.view-collections .bg-shade::before,
+body.view-trophies .bg-shade::before {
+  display: none;
+}

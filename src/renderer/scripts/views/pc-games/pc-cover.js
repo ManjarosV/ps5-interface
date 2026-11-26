@@ -3,8 +3,8 @@ import { invokeMain } from '../../core/api.js';
 const COVER_SIZE = 600;
 const BLUR_OVERFLOW = 160;
 const LARGE_ICON_MIN_WIDTH = 128;
-const LARGE_ICON_SIZE = 300;
-const SMALL_ICON_SIZE = 200;
+const LARGE_ICON_SIZE = 340;
+const SMALL_ICON_SIZE = 230;
 const BACKGROUND_COLOR = '#10131c';
 const SHADE_COLOR = 'rgba(6, 8, 14, 0.42)';
 
@@ -52,11 +52,15 @@ const drawVignette = (context) => {
 
 const drawCenteredIcon = (context, image) => {
   const iconSize = image.naturalWidth >= LARGE_ICON_MIN_WIDTH ? LARGE_ICON_SIZE : SMALL_ICON_SIZE;
+  const scale = Math.min(iconSize / image.naturalWidth, iconSize / image.naturalHeight);
+  const width = image.naturalWidth * scale;
+  const height = image.naturalHeight * scale;
   context.shadowColor = 'rgba(0,0,0,0.55)';
   context.shadowBlur = 42;
   context.shadowOffsetY = 16;
-  const offset = (COVER_SIZE - iconSize) / 2;
-  context.drawImage(image, offset, offset, iconSize, iconSize);
+  const offsetX = (COVER_SIZE - width) / 2;
+  const offsetY = (COVER_SIZE - height) / 2;
+  context.drawImage(image, offsetX, offsetY, width, height);
 };
 
 export const createPcCover = async (gameId) => {

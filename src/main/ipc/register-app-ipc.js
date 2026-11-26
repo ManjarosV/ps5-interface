@@ -28,6 +28,7 @@ export const registerAppIpc = (context) => {
       defaultSystems: defaultConfig.systems,
       defaultOptimize: defaultConfig.optimize,
       version: app.getVersion(),
+      consoleMode: Boolean(context.consoleMode),
       debug: Boolean(process.env.EMU_SNAPSHOT),
     };
   });
@@ -55,5 +56,14 @@ export const registerAppIpc = (context) => {
     return window.isFullScreen();
   });
 
-  ipcMain.handle('app:quit', () => app.quit());
+  ipcMain.handle('app:quit', () => {
+    context.allowConsoleExit?.();
+    app.quit();
+  });
+
+  ipcMain.handle('console:restart', () => context.restartConsole?.());
+
+  ipcMain.handle('app:shutdown-pc', () => context.shutdownPc?.());
+
+  ipcMain.handle('app:rest-pc', () => context.restPc?.());
 };

@@ -15,6 +15,7 @@ import { buildEmulatorArguments } from './command-line.js';
 const ELEVATION_ERROR_PATTERN = /EACCES|740|elevation/i;
 
 let currentSession = null;
+let gameProcessIdCache = { at: 0, ids: [] };
 
 export const pickEmulator = (system, emulatorOverride) =>
   system.emulators.find((emulator) => emulator.id === emulatorOverride) ??
@@ -66,6 +67,7 @@ const startPcGame = ({ game, onExit, openWithShell }) => {
     isFinished = true;
     clearInterval(watchTimer);
     currentSession = null;
+    gameProcessIdCache = { at: 0, ids: [] };
     const durationMs = Date.now() - startedAt;
     appendLauncherLog(formatExitLog({ label: `PC "${game.title}"`, code, durationMs, error }));
     onExit({ game, emulator: WINDOWS_EMULATOR.id, code, duration: durationMs, error });
@@ -77,6 +79,8 @@ const startPcGame = ({ game, onExit, openWithShell }) => {
     emulator: WINDOWS_EMULATOR,
     isPcGame: true,
     gameDir,
+    exePath,
+    gameExeName: path.basename(exePath).toLowerCase(),
     initialProcessIds,
     processIds: [],
   };
@@ -149,12 +153,19 @@ const startEmulatorGame = ({ game, emulatorOverride, onExit }) => {
     return { ok: false, error: error.message };
   }
   const startedAt = Date.now();
-  currentSession = { child, emulator, isPcGame: false };
+  currentSession = {
+    child,
+    emulator,
+    isPcGame: false,
+    exePath,
+    gameExeName: path.basename(exePath).toLowerCase(),
+  };
   let isFinished = false;
   const finish = (code, error) => {
     if (isFinished) return;
     isFinished = true;
     currentSession = null;
+    gameProcessIdCache = { at: 0, ids: [] };
     const durationMs = Date.now() - startedAt;
     appendLauncherLog(formatExitLog({ label: emulator.name, code, durationMs, error }));
     onExit({ game, emulator: emulator.id, code, duration: durationMs, error });
@@ -189,6 +200,33 @@ export const killGame = () => {
 };
 
 export const isGameRunning = () => Boolean(currentSession);
+
+/* Every PID that may own the game window (launcher, emulator, spawned processes). */
+export const getSessionProcessIds = () => {
+  if (!currentSession) return [];
+  const processIds = new Set();
+  if (currentSession.child?.pid) processIds.add(currentSession.child.pid);
+  for (const pid of currentSession.processIds || []) processIds.add(pid);
+  return [...processIds];
+};
+
+/* PIDs of the real game/emulator, excluding auxiliary launchers. */
+export const getGameProcessIds = () => {
+  if (!currentSession) return [];
+  if (Date.now() - gameProcessIdCache.at < 1000) return gameProcessIdCache.ids;
+  const processIds = new Set();
+  if (currentSession.child?.pid) processIds.add(currentSession.child.pid);
+  const exeName = currentSession.gameExeName;
+  if (currentSession.isPcGame && exeName && currentSession.gameDir) {
+    for (const processInfo of listProcessesInFolder(currentSession.gameDir)) {
+      if (path.basename(processInfo.exe).toLowerCase() === exeName) {
+        processIds.add(processInfo.pid);
+      }
+    }
+  }
+  gameProcessIdCache = { at: Date.now(), ids: [...processIds] };
+  return gameProcessIdCache.ids;
+};
 
 export const findRunningProcessId = () =>
   currentSession ? (currentSession.child?.pid ?? currentSession.processIds?.[0] ?? null) : null;

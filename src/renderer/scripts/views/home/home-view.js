@@ -21,6 +21,7 @@ import {
   getFocusedElement,
   rememberNavElement,
 } from '../../navigation/spatial-navigation.js';
+import { renderGlyph } from '../../ui/glyphs.js';
 import { ICONS } from '../../ui/icons.js';
 import { renderImageTag } from '../../ui/images.js';
 import { playSound } from '../../ui/sound.js';
@@ -36,7 +37,6 @@ import {
   calculateCycledValue,
   calculateTileOffset,
   calculateVisibleRange,
-  findItemIndex,
   resolveActiveFilter,
 } from './home-row.js';
 
@@ -58,6 +58,14 @@ let selectedIndex = 0;
 let heroTimer = null;
 
 const getCurrentItem = () => items[selectedIndex];
+
+/* Keeps a game highlighted when the remembered tile no longer exists. */
+const resolveItemIndex = (key) => {
+  const remembered = items.findIndex((item) => item.key === key);
+  if (remembered >= 0) return remembered;
+  const firstGame = items.findIndex((item) => item.kind === 'game');
+  return firstGame >= 0 ? firstGame : 0;
+};
 
 const resolveItemGame = (item) => findGame(getState(), item.key) || item.game;
 
@@ -183,7 +191,7 @@ const renderLibraryHero = (hero, buttons) => {
   hero.style.setProperty('--sys', DEFAULT_HERO_COLOR);
   queryOne('.hero-meta', hero).innerHTML =
     `<span>${getState().games.length} jogos instalados</span>`;
-  buttons.play.textContent = 'Abrir';
+  buttons.play.innerHTML = `${renderGlyph('a')}<span>Abrir</span>`;
   buttons.favorite.classList.add('hidden');
   buttons.options.classList.add('hidden');
   queryOne('.hero-cards', hero).innerHTML = '';
@@ -202,7 +210,7 @@ const renderGameHero = (hero, buttons, game) => {
       ? `<span>${escapeHtml(formatTimeAgo(stats.lastPlayed))}</span>`
       : '',
   ].join('');
-  buttons.play.textContent = 'Jogar';
+  buttons.play.innerHTML = `${renderGlyph('a')}<span>Jogar</span>`;
   buttons.favorite.classList.remove('hidden');
   buttons.options.classList.remove('hidden');
   buttons.favorite.innerHTML = stats.favorite ? ICONS.starFill : ICONS.star;
@@ -254,7 +262,7 @@ const refreshHome = (keepId) => {
   const { games } = getState();
   filter = resolveActiveFilter(filter, games);
   rebuildItems();
-  selectedIndex = findItemIndex(items, previousKey);
+  selectedIndex = resolveItemIndex(previousKey);
   renderChips();
   const isEmpty = games.length === 0;
   elements.view.classList.toggle('empty', isEmpty);
@@ -276,7 +284,7 @@ const setFilter = (nextFilter) => {
   for (const tile of tiles.values()) tile.remove();
   tiles.clear();
   rebuildItems();
-  selectedIndex = findItemIndex(items, selectedKeyByFilter[nextFilter]);
+  selectedIndex = resolveItemIndex(selectedKeyByFilter[nextFilter]);
   if (isMotionEnabled(getState().config)) {
     elements.track.animate(
       [
@@ -335,6 +343,13 @@ const selectHomeGame = (gameId) => {
   const index = items.findIndex((item) => item.key === gameId);
   if (index >= 0) selectItem(index);
   focusElement(elements.row, { silent: true });
+};
+
+/* Boot lands on game art instead of the library tile. */
+const focusFirstHomeGame = () => {
+  const index = items.findIndex((item) => item.kind === 'game');
+  if (index >= 0 && index !== selectedIndex) selectItem(index);
+  focusElement(elements.row, { silent: true, noScroll: true });
 };
 
 const handleHeroAction = (command) => {
@@ -424,5 +439,6 @@ export const initHomeView = () => {
     },
     getHomeTile: (gameId) => tiles.get(gameId),
     selectHomeGame,
+    focusFirstHomeGame,
   });
 };

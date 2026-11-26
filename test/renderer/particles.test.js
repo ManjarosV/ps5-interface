@@ -26,10 +26,12 @@ describe('particle budgets', () => {
     }
   });
 
-  it('only draws waves on the welcome screen at full level', () => {
-    assert.equal(findParticleBudget('welcome', 'full').waves > 0, true);
-    assert.equal(findParticleBudget('welcome', 'light').waves, 0);
-    assert.equal(findParticleBudget('background', 'full').waves, 0);
+  it('never draws moving lines: PS5 startup only has shader-like dots', () => {
+    for (const scene of Object.keys(PARTICLE_BUDGETS)) {
+      for (const level of ['light', 'full']) {
+        assert.equal(findParticleBudget(scene, level).waves, 0);
+      }
+    }
   });
 
   it('returns nothing when particles are off or the scene is unknown', () => {

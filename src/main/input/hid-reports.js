@@ -78,6 +78,41 @@ const findReportLayout = (controllerType, reportId, isBluetooth) => {
   return null;
 };
 
+export const parseHidBattery = (controllerType, report) => {
+  if (!report || !report.length) return null;
+  if (controllerType === 'dualsense') {
+    const status =
+      report[0] === 0x01 && report.length > 53
+        ? report[53]
+        : report[0] === 0x31 && report.length > 54
+          ? report[54]
+          : null;
+    if (status === null) return null;
+    const level = status & 0x0f;
+    const chargingNibble = (status >> 4) & 0x0f;
+    return {
+      percent: Math.min(level * 10 + 5, 100),
+      charging: chargingNibble === 1,
+      raw: level,
+    };
+  }
+  if (controllerType === 'ds4') {
+    const offset = report[0] === 0x11 ? 31 : report[0] === 0x01 ? 30 : null;
+    if (offset === null || report.length <= offset) return null;
+    const status = report[offset];
+    const raw = status & 0x0f;
+    const charging = Boolean(status & 0x10);
+    let percent;
+    if (charging) {
+      percent = raw < 10 ? raw * 10 + 5 : raw === 10 || raw === 11 ? 100 : 0;
+    } else {
+      percent = raw < 10 ? raw * 10 + 5 : 100;
+    }
+    return { percent, charging, raw };
+  }
+  return null;
+};
+
 export const parseHidReport = (controllerType, report, isBluetooth) => {
   const layout = findReportLayout(controllerType, report[0], isBluetooth);
   if (!layout) return null;

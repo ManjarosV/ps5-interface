@@ -1,0 +1,36 @@
+{
+  "games": {
+    "16e04438c291": {
+      "lastPlayed": 1795632629637,
+      "playCount": 5,
+      "playTime": 297649,
+      "lastSessionMs": 75106,
+      "favorite": true
+    },
+    "3e5a33a76bba": {
+      "lastPlayed": 1795591356250,
+      "playCount": 1,
+      "playTime": 15139,
+      "lastSessionMs": 15139
+    },
+    "d9fcad7e969f": {
+      "lastPlayed": 1795654402049,
+      "playCount": 4,
+      "playTime": 118696,
+      "lastSessionMs": 54774
+    },
+    "853d88a07a7d": {
+      "favorite": true,
+      "lastPlayed": 1795671493852,
+      "playCount": 14,
+      "playTime": 1772872,
+      "lastSessionMs": 56893
+    },
+    "347a30ad2fc9": {
+      "lastPlayed": 1795727004783,
+      "playCount": 1,
+      "playTime": 67795,
+      "lastSessionMs": 67795
+    }
+  }
+}

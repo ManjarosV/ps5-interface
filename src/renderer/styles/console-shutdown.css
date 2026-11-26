@@ -1,0 +1,29 @@
+/* PS5 shutdown screen: the reference frame is drawn on the fullscreen canvas.
+   No logo, no text, no spinner, no particles, no fades. */
+
+#console-shutdown {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  background: #000;
+}
+
+#console-shutdown.show {
+  display: block;
+}
+
+#console-shutdown canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+/* The overlay behind the power menu is gone on the same frame as the click. */
+body.shutting-down #modal-layer,
+body.shutting-down #control-center-overlay {
+  display: none !important;
+  animation: none !important;
+  transition: none !important;
+}

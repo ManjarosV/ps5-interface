@@ -1,13 +1,12 @@
-# Dependências e builds
 node_modules/
 app/
 dist/
+release-payload/
 
-# Dados pessoais (config, tempo de jogo, login do RetroAchievements, cache)
-data/
+data/electron/
+data/downloads/
+data/launcher.log
 
 *.log
 *.tmp
-
-# Pastas de trabalho de outras ferramentas (ex.: sessões do Claude Code abertas em subpastas)
 .claude/

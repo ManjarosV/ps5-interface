@@ -12,7 +12,9 @@
   },
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win dir",
+    "build": "node build/prepare-release.cjs && set NODE_OPTIONS=--max-old-space-size=4096 && electron-builder --win nsis",
+    "build:dir": "electron-builder --win dir",
+    "build:payload": "node build/prepare-release.cjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -21,11 +23,11 @@
     "check": "npm run lint && npm run format:check && npm test"
   },
   "build": {
-    "appId": "local.ps5emushell.launcher",
-    "productName": "PS5 Emu Shell",
-    "executableName": "PS5EmuShell",
+    "appId": "local.ps5interface.launcher",
+    "productName": "PS5 Interface",
+    "executableName": "PS5Interface",
     "directories": {
-      "output": "app"
+      "output": "dist"
     },
     "files": [
       "src/**/*",
@@ -44,11 +46,26 @@
       "node_modules/7zip-bin/**",
       "node_modules/node-hid/**"
     ],
+    "extraFiles": [
+      {
+        "from": "release-payload",
+        "to": "."
+      }
+    ],
     "npmRebuild": false,
     "win": {
-      "target": "dir",
+      "target": "nsis",
       "signAndEditExecutable": false,
-      "icon": "src/icon.ico"
+      "icon": "src/ps5-interface-icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "PS5 Interface",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
     },
     "afterPack": "build/after-pack.cjs"
   },

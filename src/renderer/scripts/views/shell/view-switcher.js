@@ -13,16 +13,18 @@ import { isModalOpen } from '../../ui/modal.js';
 
 const VIEW_CLASSES = [
   'view-home',
+  'view-media',
   'view-library',
   'view-collections',
   'view-trophies',
   'view-settings',
 ];
-const CONTENT_VIEWS = ['home', 'library', 'collections', 'trophies'];
+const CONTENT_VIEWS = ['home', 'media', 'library', 'collections', 'trophies'];
 const TAB_HINT = ['lt+rt', 'Abas'];
 
 const findReturnFocusGroup = (viewName) => {
   if (viewName === 'home') return 'row';
+  if (viewName === 'media') return 'media';
   if (viewName === 'library') return 'grid';
   if (viewName === 'collections') return runCommand('getOpenCollectionId') ? 'cgames' : 'cgrid';
   return runCommand('getTrophiesGameId') ? 'ach' : 'trows';
@@ -59,6 +61,10 @@ const enterContentView = (viewName) => {
     );
     runCommand('layoutHome', true);
     runCommand('updateHomeHero', true);
+    return;
+  }
+  if (viewName === 'media') {
+    setNavScope(appElement, queryOne('.media-tile', queryOne('#view-media')));
     return;
   }
   setNavScope(

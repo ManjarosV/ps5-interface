@@ -1,5 +1,5 @@
 import { ipcMain, shell } from 'electron';
-import { HIDE_AFTER_LAUNCH_MS } from '../constants/app.js';
+import { getGameLoadHoldMs, HIDE_AFTER_LAUNCH_MS } from '../constants/app.js';
 import { MESSAGES } from '../constants/messages.js';
 import { getConfig } from '../core/config-store.js';
 import { findGameStats, updateGameStats } from '../core/stats-store.js';
@@ -11,6 +11,8 @@ import { hideMainWindowForGame } from '../window/main-window.js';
 const handleGameExit = (context, gameId) => (exitInfo) => {
   const stats = finishPlaySession(gameId, exitInfo.duration);
   context.overlay.reset();
+  context.cancelGameFocusWatch?.();
+  context.onGameExit?.();
   context.setGameShortcutsEnabled(false);
   context.restoreWindow();
   context.sendToRenderer('game:state', {
@@ -42,9 +44,13 @@ const launchGame = (context, gameId) => {
   startPlaySession(gameId);
   const stats = findGameStats(gameId);
   context.sendToRenderer('game:state', { running: true, id: gameId, stats });
-  setTimeout(() => {
-    if (isGameRunning()) hideMainWindowForGame(context.getWindow(), getConfig().hideOnLaunch);
-  }, HIDE_AFTER_LAUNCH_MS);
+  if (context.watchGameFocus) {
+    context.watchGameFocus({ fresh: true, holdMs: getGameLoadHoldMs(game) });
+  } else {
+    setTimeout(() => {
+      if (isGameRunning()) hideMainWindowForGame(context.getWindow(), getConfig().hideOnLaunch);
+    }, HIDE_AFTER_LAUNCH_MS);
+  }
   return { ...launchResult, stats };
 };
 

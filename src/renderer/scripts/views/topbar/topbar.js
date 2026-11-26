@@ -16,6 +16,7 @@ import { playSound } from '../../ui/sound.js';
 
 const TAB_ICONS = {
   home: ICONS.gamepad,
+  media: ICONS.play,
   library: ICONS.grid,
   collections: ICONS.library,
   trophies: ICONS.trophy,

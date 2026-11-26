@@ -1,18 +1,28 @@
-export const createGameOverlay = ({ restoreWindow, hideWindow, sendToRenderer, isGameRunning }) => {
+export const createGameOverlay = ({
+  restoreWindow,
+  hideWindow,
+  onShow,
+  onResume,
+  sendToRenderer,
+  isGameRunning,
+  shouldHideOnResume,
+}) => {
   let isOpen = false;
 
-  const show = () => {
+  const show = ({ silent = false } = {}) => {
     if (!isGameRunning() || isOpen) return;
     isOpen = true;
+    onShow?.();
     restoreWindow();
-    sendToRenderer('game:overlay', { open: true });
+    if (!silent) sendToRenderer('game:overlay', { open: true });
   };
 
   const resume = () => {
     if (!isOpen) return;
     isOpen = false;
     sendToRenderer('game:overlay', { open: false });
-    hideWindow();
+    if (shouldHideOnResume?.() !== false) hideWindow();
+    onResume?.();
   };
 
   return {

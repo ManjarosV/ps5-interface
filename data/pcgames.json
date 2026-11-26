@@ -1,0 +1,26 @@
+[
+  {
+    "id": "16e04438c291",
+    "title": "Cyberpunk 2077",
+    "exe": "Cyberpunk 2077/bin/x64/Cyberpunk2077.exe",
+    "added": 1795586688010
+  },
+  {
+    "id": "d9fcad7e969f",
+    "title": "Genshin Impact",
+    "exe": "HoYoPlay/games/Genshin Impact game/GenshinImpact.exe",
+    "added": 1795586688010
+  },
+  {
+    "id": "853d88a07a7d",
+    "title": "The Legend of Zelda - Ocarina of Time Remake",
+    "exe": "C:\\Users\\Administrator\\Games\\Longshot\\stable\\v3.2.0 (2)\\bin\\longshot.exe",
+    "added": 1795658815231
+  },
+  {
+    "id": "347a30ad2fc9",
+    "title": "God of War Ragnarok",
+    "exe": "Games/God of War - Ragnarok/GoWR.exe",
+    "added": 1795687219822
+  }
+]

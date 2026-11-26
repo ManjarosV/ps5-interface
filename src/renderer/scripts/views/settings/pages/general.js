@@ -4,7 +4,7 @@ import { escapeHtml, queryOne } from '../../../core/dom.js';
 import { getState } from '../../../core/store.js';
 import { ICONS } from '../../../ui/icons.js';
 import { closeModal, openModal } from '../../../ui/modal.js';
-import { playSound } from '../../../ui/sound.js';
+import { playBeep, playSound } from '../../../ui/sound.js';
 import { showToast } from '../../../ui/toast.js';
 
 const CUSTOM_AVATAR_PREFIX = 'custom:';
@@ -131,6 +131,59 @@ export const buildGeneralRows = (context) => {
       },
     },
     {
+      type: 'select',
+      label: 'Duração da inicialização',
+      desc: 'Entre 1,5 e 3 segundos. Pode ser pulada após o estado mínimo.',
+      options: [
+        { v: 1500, l: 'Curta (1,5 s)' },
+        { v: 1800, l: 'Padrão (1,8 s)' },
+        { v: 2400, l: 'Longa (2,4 s)' },
+        { v: 3000, l: 'Mais longa (3,0 s)' },
+      ],
+      get: () => config.bootDurationMs ?? 1800,
+      set: (value) => {
+        config.bootDurationMs = Number(value);
+      },
+    },
+    {
+      type: 'select',
+      label: 'Segurar botão de sistema',
+      desc: 'Tempo para abrir o menu de energia em vez do centro de controle.',
+      options: [
+        { v: 450, l: 'Rápido (450 ms)' },
+        { v: 620, l: 'Padrão (620 ms)' },
+        { v: 900, l: 'Demorado (900 ms)' },
+      ],
+      get: () => config.psLongPressMs ?? 620,
+      set: (value) => {
+        config.psLongPressMs = Number(value);
+      },
+    },
+    {
+      type: 'select',
+      label: 'Mostrar preparação de gráficos',
+      desc: 'Só aparece quando o trabalho real passa deste tempo.',
+      options: [
+        { v: 500, l: 'Cedo (0,5 s)' },
+        { v: 900, l: 'Padrão (0,9 s)' },
+        { v: 1500, l: 'Tarde (1,5 s)' },
+      ],
+      get: () => config.preparationProgressDelayMs ?? 900,
+      set: (value) => {
+        config.preparationProgressDelayMs = Number(value);
+      },
+    },
+    {
+      type: 'button',
+      label: 'Rever introdução de primeira execução',
+      desc: 'Reproduz a animação de configuração uma vez e volta à sessão atual.',
+      right: 'Rever',
+      run: () => {
+        runCommand('replayFirstRunIntro');
+        showToast('Introdução iniciada', '', { kind: 'info', ms: 1800 });
+      },
+    },
+    {
       type: 'toggle',
       label: 'Ocultar launcher durante o jogo',
       desc: 'Desativado, o launcher apenas minimiza.',
@@ -166,6 +219,20 @@ export const buildGeneralRows = (context) => {
         config.volume = value;
       },
       after: () => playSound('select'),
+    },
+    {
+      type: 'select',
+      label: 'Volume do bipe',
+      desc: 'Bipe de energia. Em 0% fica mudo.',
+      options: Array.from({ length: VOLUME_STEPS }, (_, index) => ({
+        v: index * 10,
+        l: `${index * 10}%`,
+      })),
+      get: () => config.beepVolume ?? config.volume,
+      set: (value) => {
+        config.beepVolume = value;
+      },
+      after: () => playBeep(),
     },
     { type: 'section', label: 'Pastas' },
     {

@@ -31,6 +31,10 @@ export const renderGlyph = (buttonCombo) => {
     .join('');
 };
 
+/* Clean PlayStation mark, reused from the project's vector symbol. */
+export const renderSystemGlyph = () =>
+  '<svg class="glyph glyph-system" viewBox="0 0 24 24" aria-hidden="true"><use href="#ps-logo"></use></svg>';
+
 export const renderGlyphPreview = (style) =>
   FACE_BUTTONS.map(
     (button) =>

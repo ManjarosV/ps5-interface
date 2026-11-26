@@ -1,6 +1,6 @@
-export const APP_NAME = 'PS5 Emu Shell';
+export const APP_NAME = 'PS5 Interface';
 
-export const VIEW_NAMES = ['home', 'library', 'collections', 'trophies'];
+export const VIEW_NAMES = ['home', 'media', 'library', 'collections', 'trophies'];
 
 export const TOAST_KINDS = {
   info: { icon: 'info', category: APP_NAME },
@@ -45,16 +45,18 @@ export const TOAST_FAST_LEAVE_MS = 260;
 
 export const MODAL_CLOSE_MS = 200;
 export const LAUNCH_SCREEN_HIDE_MS = 750;
+export const CONSOLE_TRANSITION_FADE_MS = 500;
+export const CONSOLE_TRANSITION_REVEAL_MS = 700;
 export const BACKGROUND_SWAP_DELAY_MS = 160;
-export const BOOT_SCREEN_MS = 2600;
-export const BOOT_FADE_MS = 700;
+export const BOOT_SCREEN_MS = 1500;
+export const BOOT_FADE_MS = 450;
 export const WELCOME_FADE_MS = 650;
 export const SETUP_CHECK_DELAY_MS = 700;
 export const CLOCK_REFRESH_MS = 10000;
 export const BATTERY_REFRESH_MS = 30000;
 export const CURSOR_HIDE_MS = 2200;
 export const CURSOR_MOVE_THRESHOLD_PX = 3;
-export const QUIT_FADE_MS = 380;
+export const QUIT_FADE_MS = 1600;
 export const FOCUS_RING_GLIDE_MS = 340;
 export const FOCUS_RING_PADDING_PX = 5;
 export const MOVE_SOUND_THROTTLE_MS = 35;

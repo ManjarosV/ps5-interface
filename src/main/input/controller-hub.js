@@ -72,6 +72,7 @@ export const createControllerHub = ({ loadSettings, saveSettings }) => {
     type: device.type,
     name: device.name,
     conn: device.conn,
+    battery: device.battery || null,
     slot: findSlotByKey(device.key),
     count: devices.size,
   });
@@ -118,6 +119,7 @@ export const createControllerHub = ({ loadSettings, saveSettings }) => {
       if (knownDevice) {
         knownDevice.state = device.state;
         knownDevice.conn = device.conn;
+        knownDevice.battery = device.battery;
         continue;
       }
       devices.set(key, { ...device, heldButtons: new Set() });
@@ -194,6 +196,7 @@ export const createControllerHub = ({ loadSettings, saveSettings }) => {
         name: entry.name,
         connected: Boolean(device),
         conn: device ? device.conn : null,
+        battery: device ? device.battery || null : null,
       };
     }),
     unassigned: [...devices.values()]
