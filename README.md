@@ -2,6 +2,8 @@
 
 Launcher de PC com cara de PS5. Ele não emula nada: só junta os emuladores e jogos que você já tem numa interface de console e abre tudo com o controle — DualSense, DualShock 4 ou Xbox.
 
+![demonstração](docs/media/demo.gif)
+
 ![tela de jogos](.store/screenshots/01-tela-de-jogos.png)
 
 ## Rodando
