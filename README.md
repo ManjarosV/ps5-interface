@@ -4,7 +4,7 @@ Launcher de PC com cara de PS5. Ele não emula nada: só junta os emuladores e j
 
 ![demonstração](docs/media/demo.gif)
 
-![tela de jogos](.store/screenshots/01-tela-de-jogos.png)
+![tela de jogos](docs/media/foto-tema.png)
 
 ## Rodando
 
