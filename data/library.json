@@ -1,0 +1,53 @@
+{
+  "scannedAt": 1795728492816,
+  "games": [
+    {
+      "id": "16e04438c291",
+      "system": "pc",
+      "native": true,
+      "path": "Cyberpunk 2077/bin/x64/Cyberpunk2077.exe",
+      "file": "Cyberpunk2077.exe",
+      "base": "Cyberpunk2077",
+      "title": "Cyberpunk 2077",
+      "region": "",
+      "size": 66704848,
+      "added": 1795586688010
+    },
+    {
+      "id": "d9fcad7e969f",
+      "system": "pc",
+      "native": true,
+      "path": "HoYoPlay/games/Genshin Impact game/GenshinImpact.exe",
+      "file": "GenshinImpact.exe",
+      "base": "GenshinImpact",
+      "title": "Genshin Impact",
+      "region": "",
+      "size": 451130280,
+      "added": 1795586688010
+    },
+    {
+      "id": "347a30ad2fc9",
+      "system": "pc",
+      "native": true,
+      "path": "Games/God of War - Ragnarok/GoWR.exe",
+      "file": "GoWR.exe",
+      "base": "GoWR",
+      "title": "God of War Ragnarok",
+      "region": "",
+      "size": 46726832,
+      "added": 1795687219822
+    },
+    {
+      "id": "853d88a07a7d",
+      "system": "pc",
+      "native": true,
+      "path": "C:\\Users\\Administrator\\Games\\Longshot\\stable\\v3.2.0 (2)\\bin\\longshot.exe",
+      "file": "longshot.exe",
+      "base": "longshot",
+      "title": "The Legend of Zelda - Ocarina of Time Remake",
+      "region": "",
+      "size": 584052224,
+      "added": 1795658815231
+    }
+  ]
+}

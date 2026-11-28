@@ -1,0 +1,45 @@
+{
+  "at": 1795665678626,
+  "items": {
+    "duckstation": {
+      "version": "latest",
+      "published": "2026-11-26",
+      "file": "duckstation-windows-x64-release.zip"
+    },
+    "pcsx2": {
+      "version": "v2.8.2",
+      "published": "2026-09-04",
+      "file": "pcsx2-v2.8.2-windows-x64-Qt.7z"
+    },
+    "ppsspp": {
+      "version": "v1.20.4",
+      "published": "2026-05-16",
+      "file": "PPSSPP-v1.20.4-Windows-x64.zip"
+    },
+    "melonds": {
+      "version": "1.1",
+      "published": "2025-11-18",
+      "file": "melonDS-1.1-windows-x86_64.zip"
+    },
+    "desmume": {
+      "version": "release_0_9_13",
+      "published": "2022-05-23",
+      "file": "desmume-0.9.13-win64.zip"
+    },
+    "noods": {
+      "version": "release",
+      "published": "2026-08-09",
+      "file": "noods-windows.zip"
+    },
+    "dolphin": {
+      "version": "2609b",
+      "published": "2026-09-01",
+      "file": "dolphin-2609b-x64.7z"
+    },
+    "azahar": {
+      "version": "2127.0.1",
+      "published": "2026-11-24",
+      "file": "azahar-windows-msvc-2127.0.1.zip"
+    }
+  }
+}
