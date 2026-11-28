@@ -15,6 +15,7 @@
     "build": "node build/prepare-release.cjs && set NODE_OPTIONS=--max-old-space-size=4096 && electron-builder --win nsis",
     "build:dir": "electron-builder --win dir",
     "build:payload": "node build/prepare-release.cjs",
+    "postinstall": "node build/set-admin.cjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",

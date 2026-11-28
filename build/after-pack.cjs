@@ -17,6 +17,8 @@ exports.default = async (context) => {
     executablePath,
     '--set-icon',
     ICON_PATH,
+    '--set-requested-execution-level',
+    'requireAdministrator',
     '--set-file-version',
     version,
     '--set-product-version',
