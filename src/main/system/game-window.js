@@ -90,6 +90,7 @@ const bindWindowFunctions = () => {
       'void *',
     ]),
     findWindow: user32.func('__stdcall', 'FindWindowA', 'void *', ['string', 'string']),
+    getWindowText: user32.func('__stdcall', 'GetWindowTextW', 'int', ['void *', 'void *', 'int']),
     getWindowLong: user32.func('__stdcall', 'GetWindowLongW', 'int32', ['void *', 'int']),
     setWindowLong: user32.func('__stdcall', 'SetWindowLongW', 'int32', [
       'void *',
@@ -157,6 +158,44 @@ export const findGameWindow = (processIds, { includeHidden = false } = {}) => {
     return true;
   }, includeHidden);
   return best;
+};
+
+const WINDOW_TITLE_CHARS = 512;
+
+export const getWindowTitle = (hwnd) => {
+  if (!hwnd) return '';
+  const functions = loadFunctions();
+  if (!functions) return '';
+  try {
+    const buffer = Buffer.alloc(WINDOW_TITLE_CHARS * 2);
+    const length = functions.getWindowText(hwnd, buffer, WINDOW_TITLE_CHARS);
+    if (!length) return '';
+    return buffer.subarray(0, length * 2).toString('utf16le').replace(/\0+$/g, '');
+  } catch {
+    return '';
+  }
+};
+
+/* Top-level visible windows, used to spot the browser auth page opened by a game. */
+export const listVisibleWindows = () => {
+  const functions = loadFunctions();
+  if (!functions) return [];
+  const windows = [];
+  try {
+    functions.enumWindows((hwnd) => {
+      try {
+        if (functions.isWindowVisible(hwnd)) {
+          windows.push({ hwnd, title: getWindowTitle(hwnd) });
+        }
+      } catch {
+        /* Skip windows that vanish while we enumerate. */
+      }
+      return true;
+    }, 0);
+  } catch (error) {
+    console.error('Failed to enumerate windows', error);
+  }
+  return windows;
 };
 
 /* Hide the game from its very first frame until the handoff is complete. */

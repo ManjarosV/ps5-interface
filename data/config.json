@@ -11,6 +11,25 @@
   "particles": "full",
   "buttonGlyphs": "playstation",
   "hideOnLaunch": true,
+  "authWindow": {
+    "enabled": true,
+    "gameIds": [
+      "e989edab7fd5"
+    ],
+    "titlePatterns": [
+      "epic",
+      "google",
+      "sign in",
+      "login",
+      "autoriz",
+      "authoriz",
+      "permiss",
+      "vincular",
+      "link account",
+      "conectar",
+      "oauth"
+    ]
+  },
   "coverDownload": true,
   "pcShortcutsDir": "",
   "killCombo": {

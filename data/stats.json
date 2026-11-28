@@ -45,10 +45,14 @@
       "lastSessionMs": 267132
     },
     "e989edab7fd5": {
-      "lastPlayed": 1795877440135,
-      "playCount": 5,
-      "playTime": 292099,
-      "lastSessionMs": 255994
+      "lastPlayed": 1795878220150,
+      "playCount": 8,
+      "playTime": 556231,
+      "lastSessionMs": 139595,
+      "session": {
+        "start": 1795878220151,
+        "checkpoint": 1795878220151
+      }
     }
   }
 }

@@ -1,6 +1,13 @@
 import { CUSTOM_AVATAR_PREFIX } from '../constants/app.js';
 
-const MERGED_SECTIONS = ['killCombo', 'homeCombo', 'optimize', 'trophies', 'appearance'];
+const MERGED_SECTIONS = [
+  'killCombo',
+  'homeCombo',
+  'optimize',
+  'trophies',
+  'appearance',
+  'authWindow',
+];
 
 const mergeWithDefaults = (savedConfig, defaultConfig) => {
   const mergedSections = Object.fromEntries(

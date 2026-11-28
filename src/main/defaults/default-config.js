@@ -2,6 +2,20 @@ import { buildDefaultSystems } from './default-systems.js';
 
 export const DEFAULT_AVATAR = 'YAK_Kiryu.png';
 
+export const DEFAULT_AUTH_TITLE_PATTERNS = [
+  'epic',
+  'google',
+  'sign in',
+  'login',
+  'autoriz',
+  'authoriz',
+  'permiss',
+  'vincular',
+  'link account',
+  'conectar',
+  'oauth',
+];
+
 export const DEFAULT_KILL_LIST = [
   'chrome',
   'msedge',
@@ -50,6 +64,11 @@ export const buildDefaultConfig = ({ profileName }) => ({
   particles: 'full',
   buttonGlyphs: 'playstation',
   hideOnLaunch: true,
+  authWindow: {
+    enabled: true,
+    gameIds: [],
+    titlePatterns: [...DEFAULT_AUTH_TITLE_PATTERNS],
+  },
   coverDownload: true,
   pcShortcutsDir: '',
   steamAutoDetect: true,
