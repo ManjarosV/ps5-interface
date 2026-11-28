@@ -1,5 +1,5 @@
 {
-  "scannedAt": 1795873157992,
+  "scannedAt": 1795874079207,
   "games": [
     {
       "id": "16e04438c291",
@@ -14,42 +14,6 @@
       "added": 1795586688010
     },
     {
-      "id": "d9fcad7e969f",
-      "system": "pc",
-      "native": true,
-      "path": "D:\\HoYoPlay\\games\\Genshin Impact game\\GenshinImpact.exe",
-      "file": "GenshinImpact.exe",
-      "base": "GenshinImpact",
-      "title": "Genshin Impact",
-      "region": "",
-      "size": 451130280,
-      "added": 1795586688010
-    },
-    {
-      "id": "853d88a07a7d",
-      "system": "pc",
-      "native": true,
-      "path": "C:\\Games\\Longshot\\bin\\longshot.exe",
-      "file": "longshot.exe",
-      "base": "longshot",
-      "title": "The Legend of Zelda - Ocarina of Time Remake",
-      "region": "",
-      "size": 584052224,
-      "added": 1795658815231
-    },
-    {
-      "id": "347a30ad2fc9",
-      "system": "pc",
-      "native": true,
-      "path": "D:\\Games\\God of War - Ragnarok\\GoWR.exe",
-      "file": "GoWR.exe",
-      "base": "GoWR",
-      "title": "God of War Ragnarok",
-      "region": "",
-      "size": 46726832,
-      "added": 1795687219822
-    },
-    {
       "id": "2742921188e0",
       "system": "pc",
       "native": true,
@@ -62,16 +26,28 @@
       "added": 1795850734089
     },
     {
-      "id": "0edf544609a2",
+      "id": "d9fcad7e969f",
       "system": "pc",
       "native": true,
-      "path": "D:\\Games\\Jujutsu-Kaisen-CC-SteamRIP.com\\Jujutsu Kaisen - Cursed Clash\\Jujutsu Kaisen CC\\Binaries\\Win64\\Jujutsu Kaisen CC.exe",
-      "file": "Jujutsu Kaisen CC.exe",
-      "base": "Jujutsu Kaisen CC",
-      "title": "Jujutsu Kaisen - Cursed Clash",
+      "path": "D:\\HoYoPlay\\games\\Genshin Impact game\\GenshinImpact.exe",
+      "file": "GenshinImpact.exe",
+      "base": "GenshinImpact",
+      "title": "Genshin Impact",
       "region": "",
-      "size": 111090176,
-      "added": 1795850734089
+      "size": 451130280,
+      "added": 1795586688010
+    },
+    {
+      "id": "347a30ad2fc9",
+      "system": "pc",
+      "native": true,
+      "path": "D:\\Games\\God of War - Ragnarok\\GoWR.exe",
+      "file": "GoWR.exe",
+      "base": "GoWR",
+      "title": "God of War Ragnarok",
+      "region": "",
+      "size": 46726832,
+      "added": 1795687219822
     },
     {
       "id": "4347359dfdb0",
@@ -98,15 +74,15 @@
       "added": 1795850734089
     },
     {
-      "id": "4ac4dc7c48fa",
+      "id": "0edf544609a2",
       "system": "pc",
       "native": true,
-      "path": "D:\\NARUTO-SHIPPUDEN-UNS4-SteamRIP.com\\NARUTO SHIPPUDEN Ultimate Ninja Storm 4\\NSUNS4.exe",
-      "file": "NSUNS4.exe",
-      "base": "NSUNS4",
-      "title": "Naruto Shippuden - Ultimate Ninja Storm 4",
+      "path": "D:\\Games\\Jujutsu-Kaisen-CC-SteamRIP.com\\Jujutsu Kaisen - Cursed Clash\\Jujutsu Kaisen CC\\Binaries\\Win64\\Jujutsu Kaisen CC.exe",
+      "file": "Jujutsu Kaisen CC.exe",
+      "base": "Jujutsu Kaisen CC",
+      "title": "Jujutsu Kaisen - Cursed Clash",
       "region": "",
-      "size": 24686592,
+      "size": 111090176,
       "added": 1795850734089
     },
     {
@@ -120,6 +96,30 @@
       "region": "",
       "size": 243200,
       "added": 1795873157951
+    },
+    {
+      "id": "4ac4dc7c48fa",
+      "system": "pc",
+      "native": true,
+      "path": "D:\\NARUTO-SHIPPUDEN-UNS4-SteamRIP.com\\NARUTO SHIPPUDEN Ultimate Ninja Storm 4\\NSUNS4.exe",
+      "file": "NSUNS4.exe",
+      "base": "NSUNS4",
+      "title": "Naruto Shippuden - Ultimate Ninja Storm 4",
+      "region": "",
+      "size": 24686592,
+      "added": 1795850734089
+    },
+    {
+      "id": "853d88a07a7d",
+      "system": "pc",
+      "native": true,
+      "path": "C:\\Games\\Longshot\\bin\\longshot.exe",
+      "file": "longshot.exe",
+      "base": "longshot",
+      "title": "The Legend of Zelda - Ocarina of Time Remake",
+      "region": "",
+      "size": 584052224,
+      "added": 1795658815231
     }
   ]
 }
