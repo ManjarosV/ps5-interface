@@ -2,25 +2,61 @@
   {
     "id": "16e04438c291",
     "title": "Cyberpunk 2077",
-    "exe": "Cyberpunk 2077/bin/x64/Cyberpunk2077.exe",
+    "exe": "D:\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe",
     "added": 1795586688010
   },
   {
     "id": "d9fcad7e969f",
     "title": "Genshin Impact",
-    "exe": "HoYoPlay/games/Genshin Impact game/GenshinImpact.exe",
+    "exe": "D:\\HoYoPlay\\games\\Genshin Impact game\\GenshinImpact.exe",
     "added": 1795586688010
   },
   {
     "id": "853d88a07a7d",
     "title": "The Legend of Zelda - Ocarina of Time Remake",
-    "exe": "C:\\Users\\Administrator\\Games\\Longshot\\stable\\v3.2.0 (2)\\bin\\longshot.exe",
+    "exe": "C:\\Games\\Longshot\\bin\\longshot.exe",
     "added": 1795658815231
   },
   {
     "id": "347a30ad2fc9",
     "title": "God of War Ragnarok",
-    "exe": "Games/God of War - Ragnarok/GoWR.exe",
+    "exe": "D:\\Games\\God of War - Ragnarok\\GoWR.exe",
     "added": 1795687219822
+  },
+  {
+    "id": "2742921188e0",
+    "title": "Demon Slayer - Kimetsu no Yaiba - The Hinokami Chronicles 2",
+    "exe": "D:\\Games\\Demon.Slayer-Kimetsu.no.Yaiba-The.Hinokami.Chronicles.2-SteamRIP.com\\Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles 2\\APK2\\Binaries\\Win64\\APK2-Win64-Shipping.exe",
+    "added": 1795850734089
+  },
+  {
+    "id": "0edf544609a2",
+    "title": "Jujutsu Kaisen - Cursed Clash",
+    "exe": "D:\\Games\\Jujutsu-Kaisen-CC-SteamRIP.com\\Jujutsu Kaisen - Cursed Clash\\Jujutsu Kaisen CC\\Binaries\\Win64\\Jujutsu Kaisen CC.exe",
+    "added": 1795850734089
+  },
+  {
+    "id": "4347359dfdb0",
+    "title": "Invincible VS",
+    "exe": "D:\\Games\\InvincibleVS-SteamRIP.com\\InvincibleVS\\TagFighter\\Binaries\\Win64\\InvincibleVS-Win64-Shipping.exe",
+    "added": 1795850734089
+  },
+  {
+    "id": "e989edab7fd5",
+    "title": "JoJo's Bizarre Adventure - All-Star Battle R",
+    "exe": "D:\\Games\\JoJos-Bizarre-Adventure-ABR-SteamRIP.com\\JoJos Bizarre Adventure All-Star Battle R\\ASBR.exe",
+    "added": 1795850734089
+  },
+  {
+    "id": "4ac4dc7c48fa",
+    "title": "Naruto Shippuden - Ultimate Ninja Storm 4",
+    "exe": "D:\\NARUTO-SHIPPUDEN-UNS4-SteamRIP.com\\NARUTO SHIPPUDEN Ultimate Ninja Storm 4\\NSUNS4.exe",
+    "added": 1795850734089
+  },
+  {
+    "id": "ea20c691e506",
+    "title": "Mortal Kombat 1",
+    "exe": "D:\\Games\\Mortal-Kombat-1-SteamRIP.com\\Mortal Kombat 1\\MK12.exe",
+    "added": 1795873157951
   }
 ]

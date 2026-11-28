@@ -1,11 +1,11 @@
 {
-  "scannedAt": 1795728492816,
+  "scannedAt": 1795873157992,
   "games": [
     {
       "id": "16e04438c291",
       "system": "pc",
       "native": true,
-      "path": "Cyberpunk 2077/bin/x64/Cyberpunk2077.exe",
+      "path": "D:\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe",
       "file": "Cyberpunk2077.exe",
       "base": "Cyberpunk2077",
       "title": "Cyberpunk 2077",
@@ -17,7 +17,7 @@
       "id": "d9fcad7e969f",
       "system": "pc",
       "native": true,
-      "path": "HoYoPlay/games/Genshin Impact game/GenshinImpact.exe",
+      "path": "D:\\HoYoPlay\\games\\Genshin Impact game\\GenshinImpact.exe",
       "file": "GenshinImpact.exe",
       "base": "GenshinImpact",
       "title": "Genshin Impact",
@@ -26,10 +26,22 @@
       "added": 1795586688010
     },
     {
+      "id": "853d88a07a7d",
+      "system": "pc",
+      "native": true,
+      "path": "C:\\Games\\Longshot\\bin\\longshot.exe",
+      "file": "longshot.exe",
+      "base": "longshot",
+      "title": "The Legend of Zelda - Ocarina of Time Remake",
+      "region": "",
+      "size": 584052224,
+      "added": 1795658815231
+    },
+    {
       "id": "347a30ad2fc9",
       "system": "pc",
       "native": true,
-      "path": "Games/God of War - Ragnarok/GoWR.exe",
+      "path": "D:\\Games\\God of War - Ragnarok\\GoWR.exe",
       "file": "GoWR.exe",
       "base": "GoWR",
       "title": "God of War Ragnarok",
@@ -38,16 +50,76 @@
       "added": 1795687219822
     },
     {
-      "id": "853d88a07a7d",
+      "id": "2742921188e0",
       "system": "pc",
       "native": true,
-      "path": "C:\\Users\\Administrator\\Games\\Longshot\\stable\\v3.2.0 (2)\\bin\\longshot.exe",
-      "file": "longshot.exe",
-      "base": "longshot",
-      "title": "The Legend of Zelda - Ocarina of Time Remake",
+      "path": "D:\\Games\\Demon.Slayer-Kimetsu.no.Yaiba-The.Hinokami.Chronicles.2-SteamRIP.com\\Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles 2\\APK2\\Binaries\\Win64\\APK2-Win64-Shipping.exe",
+      "file": "APK2-Win64-Shipping.exe",
+      "base": "APK2-Win64-Shipping",
+      "title": "Demon Slayer - Kimetsu no Yaiba - The Hinokami Chronicles 2",
       "region": "",
-      "size": 584052224,
-      "added": 1795658815231
+      "size": 422683584,
+      "added": 1795850734089
+    },
+    {
+      "id": "0edf544609a2",
+      "system": "pc",
+      "native": true,
+      "path": "D:\\Games\\Jujutsu-Kaisen-CC-SteamRIP.com\\Jujutsu Kaisen - Cursed Clash\\Jujutsu Kaisen CC\\Binaries\\Win64\\Jujutsu Kaisen CC.exe",
+      "file": "Jujutsu Kaisen CC.exe",
+      "base": "Jujutsu Kaisen CC",
+      "title": "Jujutsu Kaisen - Cursed Clash",
+      "region": "",
+      "size": 111090176,
+      "added": 1795850734089
+    },
+    {
+      "id": "4347359dfdb0",
+      "system": "pc",
+      "native": true,
+      "path": "D:\\Games\\InvincibleVS-SteamRIP.com\\InvincibleVS\\TagFighter\\Binaries\\Win64\\InvincibleVS-Win64-Shipping.exe",
+      "file": "InvincibleVS-Win64-Shipping.exe",
+      "base": "InvincibleVS-Win64-Shipping",
+      "title": "Invincible VS",
+      "region": "",
+      "size": 174616064,
+      "added": 1795850734089
+    },
+    {
+      "id": "e989edab7fd5",
+      "system": "pc",
+      "native": true,
+      "path": "D:\\Games\\JoJos-Bizarre-Adventure-ABR-SteamRIP.com\\JoJos Bizarre Adventure All-Star Battle R\\ASBR.exe",
+      "file": "ASBR.exe",
+      "base": "ASBR",
+      "title": "JoJo's Bizarre Adventure - All-Star Battle R",
+      "region": "",
+      "size": 21776384,
+      "added": 1795850734089
+    },
+    {
+      "id": "4ac4dc7c48fa",
+      "system": "pc",
+      "native": true,
+      "path": "D:\\NARUTO-SHIPPUDEN-UNS4-SteamRIP.com\\NARUTO SHIPPUDEN Ultimate Ninja Storm 4\\NSUNS4.exe",
+      "file": "NSUNS4.exe",
+      "base": "NSUNS4",
+      "title": "Naruto Shippuden - Ultimate Ninja Storm 4",
+      "region": "",
+      "size": 24686592,
+      "added": 1795850734089
+    },
+    {
+      "id": "ea20c691e506",
+      "system": "pc",
+      "native": true,
+      "path": "D:\\Games\\Mortal-Kombat-1-SteamRIP.com\\Mortal Kombat 1\\MK12.exe",
+      "file": "MK12.exe",
+      "base": "MK12",
+      "title": "Mortal Kombat 1",
+      "region": "",
+      "size": 243200,
+      "added": 1795873157951
     }
   ]
 }
