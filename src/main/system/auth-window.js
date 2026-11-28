@@ -1,14 +1,30 @@
 import { getConfig } from '../core/config-store.js';
 import { appendLauncherLog } from '../core/launcher-log.js';
 import { DEFAULT_AUTH_TITLE_PATTERNS } from '../defaults/default-config.js';
+import { listRunningProcesses } from './processes.js';
 import {
   focusGameWindow,
   isForegroundWindow,
   listVisibleWindows,
 } from './game-window.js';
 
-/* Tentativas espacadas cobrem tanto o modo normal quanto o handoff do modo console. */
-const FOCUS_DELAYS_MS = [2500, 5000, 8000, 11000, 14000, 17000, 21000, 26000];
+/* Alguns repacks demoram a abrir o navegador; cobre ate 60s apos o launch. */
+const FOCUS_INTERVAL_MS = 1500;
+const FOCUS_WINDOW_MS = 60000;
+const FOCUS_START_MS = 2000;
+/* Se a aba abrir em segundo plano o titulo da janela nao muda: nesse caso
+   levantamos o navegador direto durante os primeiros segundos. */
+const BROWSER_FALLBACK_ATTEMPTS = 12;
+
+const BROWSER_EXECUTABLES = new Set([
+  'firefox.exe',
+  'chrome.exe',
+  'msedge.exe',
+  'opera.exe',
+  'brave.exe',
+  'vivaldi.exe',
+  'chromium.exe',
+]);
 
 let watch = null;
 
@@ -34,6 +50,19 @@ const matchesTitle = (title, patterns) => {
   });
 };
 
+const browserProcessIds = () => {
+  const ids = new Set();
+  try {
+    for (const processInfo of listRunningProcesses()) {
+      const name = processInfo.exe.split(/[\\/]/).pop().toLowerCase();
+      if (BROWSER_EXECUTABLES.has(name)) ids.add(processInfo.pid);
+    }
+  } catch {
+    /* Sem lista de processos, apenas a casagem por titulo sera usada. */
+  }
+  return ids;
+};
+
 const stop = () => {
   if (!watch) return;
   for (const timer of watch.timers) clearTimeout(timer);
@@ -48,25 +77,44 @@ export const startAuthWatch = (game) => {
   if (!settings.enabled) return;
   if (settings.gameIds.length && !settings.gameIds.includes(game?.id)) return;
 
-  const timers = [];
-  watch = { timers, gameId: game?.id, focused: 0 };
+  appendLauncherLog(`AUTH watch started: ${game?.title || game?.id || '?'}`);
+  let pollTimer = null;
+  let attempts = 0;
+  watch = { timers: [], gameId: game?.id, focused: 0 };
 
-  for (const delay of FOCUS_DELAYS_MS) {
-    timers.push(
-      setTimeout(() => {
-        if (!watch || watch.gameId !== game?.id) return;
-        /* Caso a aba abra numa janela do navegador ja existente, o titulo muda;
-           por isso casamos pelo titulo, nao pelo handle da janela. */
-        const candidate = listVisibleWindows().find((entry) =>
-          matchesTitle(entry.title, settings.titlePatterns),
-        );
-        if (!candidate) return;
-        if (isForegroundWindow(candidate.hwnd)) return;
-        if (focusGameWindow(candidate.hwnd)) {
-          watch.focused += 1;
-          appendLauncherLog(`AUTH window focused: "${candidate.title}"`);
-        }
-      }, delay),
-    );
-  }
+  const raise = (entry, reason) => {
+    if (isForegroundWindow(entry.hwnd)) return;
+    const focused = focusGameWindow(entry.hwnd);
+    watch.focused += focused ? 1 : 0;
+    appendLauncherLog(`AUTH ${reason}: "${entry.title}" focus=${focused}`);
+  };
+
+  const attempt = () => {
+    if (!watch || watch.gameId !== game?.id) return;
+    attempts += 1;
+    const windows = listVisibleWindows();
+
+    /* Caso a aba abra numa janela do navegador ja existente, o titulo muda;
+       por isso casamos pelo titulo, nao pelo handle da janela. */
+    const titleMatch = windows.find((entry) => matchesTitle(entry.title, settings.titlePatterns));
+    if (titleMatch) {
+      raise(titleMatch, 'window found');
+      return;
+    }
+
+    if (attempts > BROWSER_FALLBACK_ATTEMPTS) return;
+    const browsers = browserProcessIds();
+    const browserWindow = windows.find((entry) => browsers.has(entry.processId));
+    if (browserWindow) raise(browserWindow, 'browser fallback');
+  };
+
+  watch.timers.push(
+    setTimeout(() => {
+      if (!watch || watch.gameId !== game?.id) return;
+      attempt();
+      pollTimer = setInterval(attempt, FOCUS_INTERVAL_MS);
+      watch.timers.push(pollTimer);
+    }, FOCUS_START_MS),
+  );
+  watch.timers.push(setTimeout(stop, FOCUS_WINDOW_MS));
 };

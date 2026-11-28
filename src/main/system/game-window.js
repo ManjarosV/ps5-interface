@@ -16,6 +16,7 @@ const SWP_SHOWWINDOW = 0x0040;
 const SWP_NOACTIVATE = 0x0010;
 const SWP_NOOWNERZORDER = 0x0200;
 const VK_F11 = 0x7a;
+const VK_MENU = 0x12;
 const KEYEVENTF_KEYUP = 0x0002;
 const SWP_FRAMECHANGED = 0x0020;
 const GWL_STYLE = -16;
@@ -185,7 +186,7 @@ export const listVisibleWindows = () => {
     functions.enumWindows((hwnd) => {
       try {
         if (functions.isWindowVisible(hwnd)) {
-          windows.push({ hwnd, title: getWindowTitle(hwnd) });
+          windows.push({ hwnd, title: getWindowTitle(hwnd), processId: windowProcessId(functions, hwnd) });
         }
       } catch {
         /* Skip windows that vanish while we enumerate. */
@@ -362,7 +363,11 @@ export const focusGameWindow = (hwnd) => {
     functions.bringWindowToTop(hwnd);
     const flags = SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW;
     functions.setWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, flags);
+    /* Windows recusa SetForegroundWindow quando outro processo tem o foco.
+       Um Alt sintetizado libera a restricao sem alterar o jogo. */
+    functions.keyEvent(VK_MENU, 0, 0, null);
     functions.setForegroundWindow(hwnd);
+    functions.keyEvent(VK_MENU, 0, KEYEVENTF_KEYUP, null);
     functions.setActiveWindow(hwnd);
     functions.setFocus(hwnd);
     functions.switchToThisWindow(hwnd, true);
