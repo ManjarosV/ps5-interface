@@ -1,0 +1,146 @@
+/* Camada final de movimento: profundidade, resposta e ritmo consistency. */
+.tab {
+  position: relative;
+}
+.tab::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ps5-cyan, #2eb2e8), #d8b4fe);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.55);
+  transform: scaleX(0);
+  opacity: 0;
+  transform-origin: center;
+  transition:
+    transform 0.34s var(--ease-ps5, cubic-bezier(0.16, 1, 0.3, 1)),
+    opacity 0.34s var(--ease-soft);
+  pointer-events: none;
+}
+.tab.active::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Welcome: camadas em deriva lenta e entrada escalonada do texto. */
+#welcome::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 52%, rgba(120, 170, 255, 0.16), transparent 58%);
+  opacity: 0.65;
+  animation: welcomeBreathe 6s ease-in-out infinite;
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+@keyframes welcomeBreathe {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+}
+
+.welcome-q {
+  animation: welcomeLineIn 0.8s var(--ease-ps5, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+.welcome-avatar {
+  animation:
+    welcomeAvatarIn 0.9s var(--ease-ps5, cubic-bezier(0.16, 1, 0.3, 1)) both,
+    breatheAvatar 2.6s ease-in-out 0.9s infinite;
+}
+.welcome-name {
+  animation: welcomeLineIn 0.8s var(--ease-ps5, cubic-bezier(0.16, 1, 0.3, 1)) 0.18s both;
+}
+.welcome-press {
+  animation:
+    welcomeLineIn 0.8s var(--ease-ps5, cubic-bezier(0.16, 1, 0.3, 1)) 0.32s both,
+    pulse 2s ease-in-out 1s infinite;
+}
+@keyframes welcomeLineIn {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+@keyframes welcomeAvatarIn {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* Boot: o símbolo respira depois de chegar, sem animar layout. */
+.si-mark {
+  animation:
+    siMarkArrive 900ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    siMarkFloat 3.4s ease-in-out 900ms infinite;
+}
+@keyframes siMarkFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* Cada fase do boot tem um ritmo próprio: wake é curto, enter é a varredura
+   principal e initializing segura o brilho até a sessão assentar. */
+#session-intro[data-phase='wake'] .si-rings i {
+  animation-duration: 900ms;
+}
+#session-intro[data-phase='wake'] .si-sweep {
+  animation-duration: 1000ms;
+}
+#session-intro[data-phase='initializing'] .si-rings {
+  opacity: 1;
+}
+#session-intro[data-phase='initializing'] .si-mark {
+  scale: 1.04;
+}
+#session-intro[data-phase='initializing'] .si-halo {
+  opacity: 1;
+  scale: 1.04;
+}
+
+#session-intro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(0, 0, 0, 0.42) 100%);
+  pointer-events: none;
+}
+
+body.no-motion .tab::after,
+body.no-motion #welcome::before,
+body.no-motion .welcome-q,
+body.no-motion .welcome-avatar,
+body.no-motion .welcome-name,
+body.no-motion .welcome-press,
+body.no-motion .si-mark {
+  animation: none !important;
+  transition: none !important;
+}

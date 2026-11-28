@@ -18,7 +18,7 @@ const GAMES = [
 ];
 
 describe('buildHomeItems', () => {
-  it('orders by last played, then by title, and appends the library tile', () => {
+  it('puts the library tile first, then orders by last played and title', () => {
     const items = buildHomeItems({
       games: GAMES,
       filter: 'all',
@@ -26,7 +26,7 @@ describe('buildHomeItems', () => {
     });
     assert.deepEqual(
       items.map((item) => item.key),
-      ['a', 'b', 'c', LIBRARY_ITEM_KEY],
+      [LIBRARY_ITEM_KEY, 'a', 'b', 'c'],
     );
   });
 
@@ -34,7 +34,7 @@ describe('buildHomeItems', () => {
     const items = buildHomeItems({ games: GAMES, filter: 'psx', gameStats: {} });
     assert.deepEqual(
       items.map((item) => item.key),
-      ['b', 'c', LIBRARY_ITEM_KEY],
+      [LIBRARY_ITEM_KEY, 'b', 'c'],
     );
   });
 

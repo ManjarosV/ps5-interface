@@ -109,9 +109,10 @@ const renderMenuItem = (item, index) =>
   `<span class="ico">${item.icon || ''}</span><span>${escapeHtml(item.label)}</span>` +
   `${renderMenuItemRight(item)}</button>`;
 
-export const openMenu = ({ title, sub, items }) => {
+export const openMenu = ({ title, sub, items, className = '' }) => {
   const checkedIndex = items.findIndex((item) => item.checked);
   return openModal({
+    className,
     html:
       `<h3>${escapeHtml(title)}</h3>${sub ? `<div class="sub">${escapeHtml(sub)}</div>` : ''}` +
       items.map(renderMenuItem).join(''),
@@ -137,7 +138,7 @@ export const openConfirm = (title, sub, { ok = 'Confirmar', cancel = 'Cancelar' 
       box.addEventListener('click', (event) => {
         const button = event.target.closest('[data-v]');
         if (!button) return;
-        playSound('select');
+        playSound(button.dataset.v === '1' ? 'dialogYes' : 'dialogNo');
         closeModal(button.dataset.v === '1');
       }),
   });

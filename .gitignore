@@ -11,3 +11,7 @@ data/
 
 # Pastas de trabalho de outras ferramentas (ex.: sessões do Claude Code abertas em subpastas)
 .claude/
+
+# Staging de release (gerado por build/prepare-release.cjs) e capturas temporárias
+/release-payload/
+/1/

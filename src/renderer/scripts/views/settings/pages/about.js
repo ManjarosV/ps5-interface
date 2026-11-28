@@ -7,7 +7,7 @@ export const buildAboutRows = () => {
   const { paths, version } = getState();
   return [
     { type: 'title', label: 'Sobre' },
-    { type: 'info', label: 'PS5 Emu Shell', right: `Versão ${version}` },
+    { type: 'info', label: 'PS5 Interface', right: `Versão ${version}` },
     { type: 'info', label: 'Pasta do launcher', desc: paths.root },
     { type: 'info', label: 'Pasta de dados', desc: paths.data },
     { type: 'info', label: 'Pasta base dos emuladores', desc: paths.base },

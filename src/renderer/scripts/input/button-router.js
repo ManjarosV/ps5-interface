@@ -1,4 +1,5 @@
 import { DIRECTION_BUTTONS } from '../constants/buttons.js';
+import { invokeMain } from '../core/api.js';
 import { runCommand } from '../core/commands.js';
 import { findGame } from '../core/selectors.js';
 import { getState } from '../core/store.js';
@@ -13,7 +14,7 @@ import { playSound } from '../ui/sound.js';
 import { cycleTab } from '../views/topbar/topbar.js';
 import { dismissWelcome } from '../views/shell/boot.js';
 
-const SECONDARY_VIEWS = ['library', 'collections', 'trophies'];
+const SECONDARY_VIEWS = ['media', 'library', 'collections', 'trophies'];
 const VIEW_BUTTON_HANDLERS = {
   library: 'handleLibraryButton',
   collections: 'handleCollectionsButton',
@@ -62,7 +63,7 @@ const handleShellButton = (button) => {
     runCommand('cycleHomeFilter', button === 'rb' ? 1 : -1);
   } else if (button === 'start') runCommand('openSettings');
   else if (button === 'back') runCommand('openLibrarySearch');
-  else if (button === 'guide' && view !== 'home') runCommand('setView', 'home');
+  else if (button === 'guide') runCommand('openControlCenter');
 };
 
 const handleModalInput = (button) => {
@@ -78,7 +79,19 @@ export const handleButton = (button, isRepeat) => {
     if (button === 'a' && !isRepeat) dismissWelcome();
     return;
   }
-  if ((state.isGameRunning && !state.isOverlayOpen) || state.isLaunching) return;
+  if (state.isOverlayOpen) {
+    if (isDirection(button) && !isRepeat) moveFocus(button);
+    return;
+  }
+  if (state.isGameRunning && !state.isOverlayOpen) {
+    if (button === 'guide' && !isRepeat) invokeMain('game:overlay');
+    return;
+  }
+  if (state.isLaunching) return;
+  if (state.isOverlayOpen && button === 'guide' && !isRepeat) {
+    invokeMain('game:resume');
+    return;
+  }
   if (isModalOpen()) {
     handleModalInput(button);
     return;

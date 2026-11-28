@@ -25,7 +25,7 @@ export const startLaunchAnimation = (game, fromRect) => {
   layer.classList.remove('hidden', 'go', 'back');
   queryOne('.launch-title', layer).textContent = game.title;
   queryOne('.launch-sub', layer).textContent =
-    `Iniciando no ${findEmulatorForGame(state, game).name || 'emulador'}…`;
+    `Iniciando no ${findEmulatorForGame(state, game).name || 'emulador'}`;
   art.style.backgroundImage = game.cover
     ? `url("${game.cover}")`
     : `linear-gradient(145deg, ${system ? system.color : FALLBACK_ART_COLOR}, #000)`;

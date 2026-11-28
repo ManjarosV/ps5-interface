@@ -1,9 +1,12 @@
+import { bootOrchestrator } from '../boot/boot-orchestrator.js';
 import { listenToMain } from '../core/api.js';
 import { runCommand } from '../core/commands.js';
 import { getState, updateState } from '../core/store.js';
+import { blackoutConsoleTransition } from '../ui/console-transition.js';
 import { isModalOpen } from '../ui/modal.js';
 import { showToast } from '../ui/toast.js';
-import { closeOverlay, handleGameState, openOverlay } from '../views/game/game-session.js';
+import { handleGameState, showResumeCover } from '../views/game/game-session.js';
+import { createPcCover } from '../views/pc-games/pc-cover.js';
 import { setGames, updateGameArt } from '../views/shell/library-data.js';
 
 const CONNECTION_NAMES = { usb: 'USB', bt: 'Bluetooth' };
@@ -45,9 +48,49 @@ const handlePadsChanged = (pads) => {
 export const bindMainEvents = (handleButton) => {
   listenToMain('input', ({ button, repeat }) => handleButton(button, repeat));
   listenToMain('library', (games) => setGames(games));
-  listenToMain('game:state', handleGameState);
-  listenToMain('game:overlay', ({ open }) => (open ? openOverlay() : closeOverlay()));
+  listenToMain('game:state', (gameState) => {
+    if (gameState?.running) bootOrchestrator.markInGame();
+    else bootOrchestrator.markGameExited();
+    handleGameState(gameState);
+  });
+  listenToMain('game:overlay', ({ open }) => {
+    if (open) bootOrchestrator.openControlCenter();
+    else {
+      bootOrchestrator.resumeFromOverlay({ notifyMain: false });
+      showResumeCover();
+    }
+  });
+  listenToMain('game:handoff-black', blackoutConsoleTransition);
+  listenToMain('rest:ended', () => {
+    document.body.classList.remove('shutting-down');
+    document.getElementById('console-shutdown')?.classList.remove('show');
+  });
+  listenToMain('game:ps-long', () => bootOrchestrator.handlePsLong());
   listenToMain('cover', handleCoverUpdate);
+  listenToMain('pcgames:discovered', (added) => {
+    if (!added?.length) return;
+    showToast(
+      'Jogos de PC encontrados',
+      `${added.length} ${added.length === 1 ? 'jogo adicionado' : 'jogos adicionados'}. Ícones e wallpapers importados.`,
+      { kind: 'library' },
+    );
+    for (const game of added) void createPcCover(game.id);
+  });
+  listenToMain('console:enabled', () => {
+    updateState({ consoleMode: true });
+    showToast(
+      'Modo console ativado',
+      'Para voltar ao Windows, abra o centro de controle e desligue o console.',
+      { kind: 'info' },
+    );
+  });
+  listenToMain('console:closeBlocked', () => {
+    showToast(
+      'Modo console',
+      'Use “Desligar console” no botão de energia para retornar ao Windows.',
+      { kind: 'info' },
+    );
+  });
   listenToMain('covers:progress', (progress) => {
     updateState({ coverProgress: progress });
     if (getState().view === 'settings') runCommand('updateSettingsCoverProgress');

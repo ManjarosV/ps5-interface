@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { calculateCrc32, parseHidReport } from '../../src/main/input/hid-reports.js';
+import { calculateCrc32, parseHidBattery, parseHidReport } from '../../src/main/input/hid-reports.js';
 
 const buildReport = (length, bytes) => {
   const report = Buffer.alloc(length);
@@ -111,6 +111,49 @@ describe('parseHidReport', () => {
 
   it('ignores reports with an unknown id', () => {
     assert.equal(parseHidReport('ds4', buildReport(32, { 0: 5 }), false), null);
+  });
+});
+
+describe('parseHidBattery', () => {
+  it('reads a DualSense USB battery level and charging flag', () => {
+    const report = buildReport(64, { 0: 0x01, 53: 0x17 });
+    assert.deepEqual(parseHidBattery('dualsense', report), {
+      percent: 75,
+      charging: true,
+      raw: 7,
+    });
+  });
+
+  it('reads a DualSense Bluetooth battery level', () => {
+    const report = buildReport(78, { 0: 0x31, 54: 0x0a });
+    assert.deepEqual(parseHidBattery('dualsense', report), {
+      percent: 100,
+      charging: false,
+      raw: 10,
+    });
+  });
+
+  it('reads a DualShock 4 USB battery level', () => {
+    const report = buildReport(64, { 0: 0x01, 30: 0x14 });
+    assert.deepEqual(parseHidBattery('ds4', report), {
+      percent: 45,
+      charging: true,
+      raw: 4,
+    });
+  });
+
+  it('reads a DualShock 4 Bluetooth battery level', () => {
+    const report = buildReport(78, { 0: 0x11, 31: 0x08 });
+    assert.deepEqual(parseHidBattery('ds4', report), {
+      percent: 85,
+      charging: false,
+      raw: 8,
+    });
+  });
+
+  it('ignores unknown controllers and short reports', () => {
+    assert.equal(parseHidBattery('xbox', buildReport(64, { 30: 4 })), null);
+    assert.equal(parseHidBattery('ds4', buildReport(31, { 0: 0x11 })), null);
   });
 });
 

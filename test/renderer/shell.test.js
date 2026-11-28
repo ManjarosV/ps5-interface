@@ -68,7 +68,8 @@ describe('buildSetupSummary', () => {
 
 describe('navigation helpers', () => {
   it('finds the next tab or nothing at the edges', () => {
-    assert.equal(findNextView('home', 1), 'library');
+    assert.equal(findNextView('home', 1), 'media');
+    assert.equal(findNextView('media', 1), 'library');
     assert.equal(findNextView('home', -1), undefined);
     assert.equal(findNextView('trophies', 1), undefined);
   });

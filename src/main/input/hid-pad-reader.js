@@ -10,7 +10,7 @@ import {
   SONY_VENDOR_ID,
 } from '../constants/input.js';
 import { MESSAGES } from '../constants/messages.js';
-import { buildHidOutputReport, parseHidReport } from './hid-reports.js';
+import { buildHidOutputReport, parseHidBattery, parseHidReport } from './hid-reports.js';
 
 const BLUETOOTH_FULL_REPORT_IDS = new Set([0x11, 0x31]);
 const NON_HEX_CHARACTERS = /[^0-9a-f]/gi;
@@ -57,11 +57,14 @@ export const createHidPadReader = () => {
         isBluetooth: HID_BLUETOOTH_PATH_PATTERN.test(deviceInfo.path),
         key: buildPadKey(model.type, deviceInfo),
         state: null,
+        battery: null,
         sequence: 0,
         player: -1,
       };
       device.on('data', (report) => {
         if (BLUETOOTH_FULL_REPORT_IDS.has(report[0])) pad.isBluetooth = true;
+        const battery = parseHidBattery(pad.type, report);
+        if (battery) pad.battery = battery;
         const state = parseHidReport(pad.type, report, pad.isBluetooth);
         if (state) pad.state = state;
       });
@@ -116,6 +119,7 @@ export const createHidPadReader = () => {
         type: pad.type,
         name: pad.name,
         conn: pad.isBluetooth ? 'bt' : 'usb',
+        battery: pad.battery,
         state: pad.state,
       }));
 

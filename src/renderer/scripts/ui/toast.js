@@ -109,7 +109,7 @@ export const showToast = (
     ],
     { duration: calculateDuration(TOAST_ENTER_MS), easing: ENTER_EASING },
   );
-  if (sound) playSound('notify');
+  if (sound) playSound(kind.isError ? 'error' : kindName === 'session' ? 'trophy' : 'notify');
   armDismissTimer(toast, ms);
   const visibleToasts = queryAll('.toast:not(.leaving)', host);
   if (visibleToasts.length > TOAST_MAX_VISIBLE) dismissToast(visibleToasts[0]);

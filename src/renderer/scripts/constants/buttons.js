@@ -1,6 +1,6 @@
 export const BUTTON_IMAGES = {
   playstation: ['a', 'b', 'x', 'y', 'lb', 'rb', 'lt', 'rt', 'ls', 'rs'],
-  xbox: ['a', 'b', 'x', 'y', 'lb', 'rb', 'lt', 'rt', 'ls', 'rs', 'start', 'back', 'guide'],
+  xbox: ['a', 'b', 'x', 'y', 'lb', 'rb', 'lt', 'rt', 'ls', 'rs', 'start', 'back'],
 };
 
 export const BUTTON_NAMES = {
@@ -17,7 +17,7 @@ export const BUTTON_NAMES = {
     rs: 'R3',
     start: 'OPTIONS',
     back: 'CREATE',
-    guide: 'PS',
+    guide: 'Sistema',
     lr: '◀ ▶',
   },
   xbox: {
@@ -33,7 +33,7 @@ export const BUTTON_NAMES = {
     rs: 'RS',
     start: 'Menu',
     back: 'Exibir',
-    guide: 'Xbox',
+    guide: 'Sistema',
     lr: '◀ ▶',
   },
 };

@@ -1,0 +1,24 @@
+/* Desligamento: fade lento para preto, sem tela de finalização, vídeo ou texto. */
+
+#console-shutdown {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2800ms ease-in-out;
+}
+
+#console-shutdown.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* O menu de energia some no mesmo frame do clique. */
+body.shutting-down #modal-layer,
+body.shutting-down #control-center-overlay {
+  display: none !important;
+  animation: none !important;
+  transition: none !important;
+}

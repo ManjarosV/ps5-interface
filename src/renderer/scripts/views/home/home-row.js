@@ -25,7 +25,7 @@ export const buildHomeItems = ({ games, filter, gameStats }) => {
     });
   const gameItems = visibleGames.map((game) => ({ kind: 'game', key: game.id, game }));
   return visibleGames.length
-    ? [...gameItems, { kind: 'library', key: LIBRARY_ITEM_KEY }]
+    ? [{ kind: 'library', key: LIBRARY_ITEM_KEY }, ...gameItems]
     : gameItems;
 };
 

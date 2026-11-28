@@ -48,6 +48,7 @@ const applyBackground = (game) => {
     system: game ? findSystem(state, game.system) : null,
     appearance: state.config.appearance || {},
   });
+  document.body.classList.toggle('has-bg-art', Boolean(plan.url));
   if (plan.key === backgroundKey) return;
   backgroundKey = plan.key;
   if (!plan.url) {
