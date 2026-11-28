@@ -7,7 +7,10 @@ import { isGameRunning, killGame, startGame } from '../emulators/runner.js';
 import { finishPlaySession, startPlaySession } from '../library/playtime.js';
 import { startAuthWatch, stopAuthWatch } from '../system/auth-window.js';
 import { stopPerfMonitor } from '../system/perf-monitor.js';
-import { hideMainWindowForGame } from '../window/main-window.js';
+import {
+  hideMainWindowForGame,
+  lowerMainWindowForGame,
+} from '../window/main-window.js';
 
 const handleGameExit = (context, gameId) => (exitInfo) => {
   const stats = finishPlaySession(gameId, exitInfo.duration);
@@ -37,7 +40,7 @@ const launchGame = (context, gameId) => {
     openWithShell: (file) => shell.openPath(file),
   });
   if (!launchResult.ok) return launchResult;
-  startAuthWatch(game);
+  startAuthWatch(game, { onFocus: () => lowerMainWindowForGame(context.getWindow()) });
   stopPerfMonitor();
   context.setGameShortcutsEnabled(true);
   updateGameStats(gameId, {

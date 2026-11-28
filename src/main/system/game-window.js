@@ -283,6 +283,26 @@ export const forceGameFullscreen = (hwnd) => {
   }
 };
 
+export const setWindowTopmost = (hwnd, topmost) => {
+  if (!hwnd) return false;
+  const functions = loadFunctions();
+  if (!functions) return false;
+  try {
+    const flags = SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW;
+    return functions.setWindowPos(
+      hwnd,
+      topmost ? HWND_TOPMOST : HWND_NOTOPMOST,
+      0,
+      0,
+      0,
+      0,
+      flags,
+    );
+  } catch {
+    return false;
+  }
+};
+
 /* While the shell waits for game audio, the game window stays behind it. */
 export const sendGameWindowToBack = (hwnd) => {
   if (!hwnd) return false;

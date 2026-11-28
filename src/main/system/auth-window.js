@@ -4,8 +4,8 @@ import { DEFAULT_AUTH_TITLE_PATTERNS } from '../defaults/default-config.js';
 import { listRunningProcesses } from './processes.js';
 import {
   focusGameWindow,
-  isForegroundWindow,
   listVisibleWindows,
+  setWindowTopmost,
 } from './game-window.js';
 
 /* Alguns repacks demoram a abrir o navegador; cobre ate 60s apos o launch. */
@@ -65,13 +65,14 @@ const browserProcessIds = () => {
 
 const stop = () => {
   if (!watch) return;
+  if (watch.topmostHwnd) setWindowTopmost(watch.topmostHwnd, false);
   for (const timer of watch.timers) clearTimeout(timer);
   watch = null;
 };
 
 export const stopAuthWatch = stop;
 
-export const startAuthWatch = (game) => {
+export const startAuthWatch = (game, { onFocus } = {}) => {
   stop();
   const settings = authSettings();
   if (!settings.enabled) return;
@@ -80,13 +81,21 @@ export const startAuthWatch = (game) => {
   appendLauncherLog(`AUTH watch started: ${game?.title || game?.id || '?'}`);
   let pollTimer = null;
   let attempts = 0;
-  watch = { timers: [], gameId: game?.id, focused: 0 };
+  watch = { timers: [], gameId: game?.id, onFocus, topmostHwnd: null, lastLogged: '' };
 
-  const raise = (entry, reason) => {
-    if (isForegroundWindow(entry.hwnd)) return;
+  const raise = (entry, keepOnTop) => {
+    /* O shell em modo console fica fullscreen e topmost; ele precisa sair da frente. */
+    watch.onFocus?.();
     const focused = focusGameWindow(entry.hwnd);
-    watch.focused += focused ? 1 : 0;
-    appendLauncherLog(`AUTH ${reason}: "${entry.title}" focus=${focused}`);
+    if (keepOnTop) {
+      setWindowTopmost(entry.hwnd, true);
+      watch.topmostHwnd = entry.hwnd;
+    }
+    const signature = `${entry.title}|${keepOnTop}`;
+    if (signature !== watch.lastLogged) {
+      watch.lastLogged = signature;
+      appendLauncherLog(`AUTH ${keepOnTop ? 'window found' : 'browser fallback'}: "${entry.title}" focus=${focused}`);
+    }
   };
 
   const attempt = () => {
@@ -98,14 +107,18 @@ export const startAuthWatch = (game) => {
        por isso casamos pelo titulo, nao pelo handle da janela. */
     const titleMatch = windows.find((entry) => matchesTitle(entry.title, settings.titlePatterns));
     if (titleMatch) {
-      raise(titleMatch, 'window found');
+      raise(titleMatch, true);
       return;
     }
 
+    if (watch.topmostHwnd) {
+      setWindowTopmost(watch.topmostHwnd, false);
+      watch.topmostHwnd = null;
+    }
     if (attempts > BROWSER_FALLBACK_ATTEMPTS) return;
     const browsers = browserProcessIds();
     const browserWindow = windows.find((entry) => browsers.has(entry.processId));
-    if (browserWindow) raise(browserWindow, 'browser fallback');
+    if (browserWindow) raise(browserWindow, false);
   };
 
   watch.timers.push(
