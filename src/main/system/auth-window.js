@@ -12,10 +12,6 @@ import {
 const FOCUS_INTERVAL_MS = 1500;
 const FOCUS_WINDOW_MS = 60000;
 const FOCUS_START_MS = 2000;
-/* Se a aba abrir em segundo plano o titulo da janela nao muda: nesse caso
-   levantamos o navegador direto durante os primeiros segundos. */
-const BROWSER_FALLBACK_ATTEMPTS = 12;
-
 const BROWSER_EXECUTABLES = new Set([
   'firefox.exe',
   'chrome.exe',
@@ -115,10 +111,14 @@ export const startAuthWatch = (game, { onFocus } = {}) => {
       setWindowTopmost(watch.topmostHwnd, false);
       watch.topmostHwnd = null;
     }
-    if (attempts > BROWSER_FALLBACK_ATTEMPTS) return;
     const browsers = browserProcessIds();
     const browserWindow = windows.find((entry) => browsers.has(entry.processId));
-    if (browserWindow) raise(browserWindow, false);
+    if (browserWindow) raise(browserWindow, true);
+    if (attempts % 10 === 0) {
+      appendLauncherLog(
+        `AUTH scan: windows=${windows.length} browsers=${browsers.size} match=${Boolean(browserWindow)}`,
+      );
+    }
   };
 
   watch.timers.push(

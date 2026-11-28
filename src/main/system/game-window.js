@@ -185,7 +185,7 @@ export const listVisibleWindows = () => {
   try {
     functions.enumWindows((hwnd) => {
       try {
-        if (functions.isWindowVisible(hwnd)) {
+        if (functions.isWindowVisible(hwnd) || functions.isIconic(hwnd)) {
           windows.push({ hwnd, title: getWindowTitle(hwnd), processId: windowProcessId(functions, hwnd) });
         }
       } catch {
