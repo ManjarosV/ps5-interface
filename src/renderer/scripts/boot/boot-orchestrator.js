@@ -8,6 +8,7 @@ import { queryOne } from '../core/dom.js';
 import { saveConfig } from '../core/persistence.js';
 import { getState, updateState } from '../core/store.js';
 import { focusElement } from '../navigation/spatial-navigation.js';
+import { hideConsoleTransition } from '../ui/console-transition.js';
 import { playSound } from '../ui/sound.js';
 import { showToast } from '../ui/toast.js';
 import { BOOT_STATES, canFinishBoot, createBootStateMachine } from './boot-state-machine.js';
@@ -446,6 +447,8 @@ export const createBootOrchestrator = ({
 
   const openControlCenter = () => {
     if (!machine.send('PS_SHORT')) return false;
+    /* The launch handoff veil sits above the control center; reveal the shell. */
+    hideConsoleTransition();
     updateState({ isOverlayOpen: true });
     bindOverlayActions();
     const overlay = el('#control-center-overlay');
@@ -547,6 +550,7 @@ export const createBootOrchestrator = ({
     }
     updateState({ isOverlayOpen: false });
     void closeControlCenterVisual();
+    hideConsoleTransition();
     runCommand('openPowerMenu');
     announce('Menu de energia aberto.');
     return true;
