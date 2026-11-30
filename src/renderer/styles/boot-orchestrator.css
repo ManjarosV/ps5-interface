@@ -562,10 +562,11 @@ body.no-motion #prep-bar { animation: none; }
 .cco-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(6, 3, 12, 0.68);
-  backdrop-filter: blur(4px) saturate(0.75);
+  background: linear-gradient(180deg, rgba(46, 16, 82, 0.56), rgba(10, 4, 20, 0.72));
+  backdrop-filter: blur(18px) saturate(1.15);
   opacity: 0;
   transition: opacity 0.15s ease-in-out;
+  will-change: opacity, backdrop-filter;
 }
 
 .cco-panel {
@@ -584,10 +585,47 @@ body.no-motion #prep-bar { animation: none; }
     translate 0.22s cubic-bezier(0.215, 0.61, 0.355, 1),
     opacity 0.22s cubic-bezier(0.215, 0.61, 0.355, 1);
   pointer-events: auto;
+  will-change: translate, opacity, scale, filter;
 }
 
-#control-center-overlay.active .cco-backdrop { opacity: 1; }
-#control-center-overlay.active .cco-panel { translate: 0 0; opacity: 1; }
+#control-center-overlay.active .cco-backdrop {
+  opacity: 1;
+  animation: ccoFrostIn 0.24s ease-out both;
+}
+#control-center-overlay.active .cco-panel {
+  translate: 0 0;
+  opacity: 1;
+  animation: ccoPanelIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ccoFrostIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0) saturate(1);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(18px) saturate(1.15);
+  }
+}
+
+@keyframes ccoPanelIn {
+  from {
+    translate: 0 110%;
+    opacity: 0;
+    scale: 0.96;
+    filter: blur(6px);
+  }
+  60% {
+    scale: 1.01;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+    scale: 1;
+    filter: blur(0);
+  }
+}
 
 #control-center-overlay.to-library .cco-backdrop {
   opacity: 0.45;
@@ -659,7 +697,10 @@ body.no-motion #prep-bar { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   #first-run-intro[data-phase='await'] .fri-rings i { animation: none; opacity: 0.5; }
   .fri-fog { filter: none; }
-  .cco-panel, .cco-backdrop, #prep-bar, #first-run-intro { transition-duration: 0.01ms !important; }
+  .cco-panel, .cco-backdrop, #prep-bar, #first-run-intro {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 @media (prefers-contrast: more) {

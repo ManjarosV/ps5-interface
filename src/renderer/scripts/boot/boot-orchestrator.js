@@ -7,7 +7,7 @@ import { runCommand } from '../core/commands.js';
 import { queryOne } from '../core/dom.js';
 import { saveConfig } from '../core/persistence.js';
 import { getState, updateState } from '../core/store.js';
-import { focusElement } from '../navigation/spatial-navigation.js';
+import { activateFocused, focusElement } from '../navigation/spatial-navigation.js';
 import { hideConsoleTransition } from '../ui/console-transition.js';
 import { playSound } from '../ui/sound.js';
 import { showToast } from '../ui/toast.js';
@@ -463,9 +463,13 @@ export const createBootOrchestrator = ({
     return true;
   };
 
-  const closeControlCenterVisual = async () => {
+  const closeControlCenterVisual = async ({ immediate = false } = {}) => {
     const overlay = el('#control-center-overlay');
     overlay?.classList.remove('active');
+    if (immediate) {
+      hide('#control-center-overlay');
+      return;
+    }
     await wait(duration(150));
     hide('#control-center-overlay');
   };
@@ -530,7 +534,11 @@ export const createBootOrchestrator = ({
       return false;
     }
     if (state === S.CONTROL_CENTER_OVERLAY || state === S.CONTROL_CENTER_OPENING) {
-      if (button === 'guide' || button === 'b' || button === 'a') {
+      if (button === 'a') {
+        activateFocused();
+        return true;
+      }
+      if (button === 'guide' || button === 'b') {
         return resumeFromOverlay({ notifyMain: true });
       }
       return false;
@@ -549,9 +557,14 @@ export const createBootOrchestrator = ({
       return false;
     }
     updateState({ isOverlayOpen: false });
-    void closeControlCenterVisual();
+    void closeControlCenterVisual({ immediate: true });
     hideConsoleTransition();
-    runCommand('openPowerMenu');
+    void runCommand('openPowerMenu').then((choice) => {
+      /* A cancelled power menu still has to hand the game back to the player. */
+      if (getState().isGameRunning && choice !== 'off' && choice !== 'quit') {
+        invokeMain('game:resume');
+      }
+    });
     announce('Menu de energia aberto.');
     return true;
   };

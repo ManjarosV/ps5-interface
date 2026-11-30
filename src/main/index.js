@@ -72,6 +72,7 @@ import {
   restoreMainWindow,
   restoreMainWindowInstantly,
   sendToWindow,
+  showMainWindowOverGame,
 } from './window/main-window.js';
 
 let isConsoleMode =
@@ -104,6 +105,12 @@ const restoreWindow = () => {
   const isFullscreen = getConfig().fullscreen || isConsoleMode;
   if (isConsoleMode) restoreMainWindowInstantly(mainWindow, isFullscreen);
   else restoreMainWindow(mainWindow, isFullscreen);
+};
+
+/* Unlike restoreWindow, this keeps the shell above the game until resume. */
+const showOverlayWindow = () => {
+  const isFullscreen = getConfig().fullscreen || isConsoleMode;
+  showMainWindowOverGame(mainWindow, isFullscreen);
 };
 
 const gameIdsForFocus = () => {
@@ -155,6 +162,14 @@ const finishGameTransition = (gameWindow) => {
 const watchGameFocus = ({ fresh = false, holdMs = GAME_LOAD_HOLD_MS } = {}) => {
   cancelGameFocusWatch();
   if (fresh) gameAudioReady = false;
+  /* Resuming an already audible game must not replay the handoff veil. */
+  if (!fresh && gameAudioReady && isGameRunning()) {
+    const readyWindow = findGameWindow(gameIdsForFocus(), { includeHidden: true });
+    if (readyWindow) {
+      finishGameTransition(readyWindow);
+      return;
+    }
+  }
   if (!isConsoleMode) {
     pendingGameFocus = { timer: setTimeout(finishGameTransition, HIDE_AFTER_LAUNCH_MS) };
     return;
@@ -243,15 +258,12 @@ const controllerHub = createControllerHub({
 });
 
 const overlay = createGameOverlay({
-  restoreWindow,
+  showWindow: showOverlayWindow,
   hideWindow: hideWindowForGame,
   onShow: cancelGameFocusWatch,
   onResume: () => {
     if (isGameRunning()) watchGameFocus();
   },
-  /* In console mode watchGameFocus keeps the handoff screen up and hides the
-     shell itself once the game starts making sound. */
-  shouldHideOnResume: () => !isConsoleMode,
   sendToRenderer,
   isGameRunning,
 });

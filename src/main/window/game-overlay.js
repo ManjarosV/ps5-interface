@@ -1,11 +1,10 @@
 export const createGameOverlay = ({
-  restoreWindow,
+  showWindow,
   hideWindow,
   onShow,
   onResume,
   sendToRenderer,
   isGameRunning,
-  shouldHideOnResume,
 }) => {
   let isOpen = false;
 
@@ -13,7 +12,7 @@ export const createGameOverlay = ({
     if (!isGameRunning() || isOpen) return;
     isOpen = true;
     onShow?.();
-    restoreWindow();
+    showWindow();
     if (!silent) sendToRenderer('game:overlay', { open: true });
   };
 
@@ -21,7 +20,7 @@ export const createGameOverlay = ({
     if (!isOpen) return;
     isOpen = false;
     sendToRenderer('game:overlay', { open: false });
-    if (shouldHideOnResume?.() !== false) hideWindow();
+    hideWindow();
     onResume?.();
   };
 

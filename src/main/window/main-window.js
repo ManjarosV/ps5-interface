@@ -13,6 +13,7 @@ const SOURCE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '.
 
 const FADE_DURATION_MS = 340;
 const FADE_STEP_MS = 16;
+const OVERLAY_WINDOW_OPACITY = 0.88;
 const fadeStates = new WeakMap();
 
 const cancelWindowFade = (window) => {
@@ -119,10 +120,23 @@ export const hideMainWindowForGame = (window, shouldHide) => {
   if (!isWindowAvailable(window)) return;
   fadeWindowOpacity(window, 0, () => {
     if (!isWindowAvailable(window)) return;
+    window.setAlwaysOnTop(false);
     if (shouldHide) window.hide();
     else window.minimize();
     window.setOpacity(1);
   });
+};
+
+/* Overlay mode: the shell stays above the game until the player resumes. */
+export const showMainWindowOverGame = (window, isFullscreen) => {
+  if (!isWindowAvailable(window)) return;
+  cancelWindowFade(window);
+  if (window.isMinimized()) window.restore();
+  window.show();
+  if (isFullscreen) window.setFullScreen(true);
+  window.setOpacity(OVERLAY_WINDOW_OPACITY);
+  window.setAlwaysOnTop(true);
+  window.focus();
 };
 
 /* The shell process stays alive; only its window steps aside for the fullscreen game. */
