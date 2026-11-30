@@ -445,8 +445,10 @@ export const createBootOrchestrator = ({
     });
   };
 
-  const openControlCenter = () => {
-    if (!machine.send('PS_SHORT')) return false;
+  const controlOverlayActive = () =>
+    machine.state() === S.CONTROL_CENTER_OPENING || machine.state() === S.CONTROL_CENTER_OVERLAY;
+
+  const revealControlCenter = () => {
     /* The launch handoff veil sits above the control center; reveal the shell. */
     hideConsoleTransition();
     updateState({ isOverlayOpen: true });
@@ -456,10 +458,18 @@ export const createBootOrchestrator = ({
     void overlay?.offsetWidth;
     overlay?.classList.add('active');
     playCue('overlayOpen');
-    machine.send('OPENED');
     const first = el('#control-center-overlay [data-cca="resume"]');
     if (first) focusElement(first, { silent: true, noScroll: true });
     announce('Centro de controle aberto. Retomar jogo selecionado.');
+  };
+
+  const openControlCenter = () => {
+    if (!controlOverlayActive() && !machine.send('PS_SHORT')) return false;
+    /* Repeated PS presses must never replay a queued resume after this open. */
+    machine.clearPending();
+    revealControlCenter();
+    if (machine.state() === S.CONTROL_CENTER_OPENING) machine.send('OPENED');
+    machine.clearPending();
     return true;
   };
 
@@ -476,12 +486,26 @@ export const createBootOrchestrator = ({
 
   const resumeFromOverlay = ({ notifyMain = false } = {}) => {
     const state = machine.state();
-    if (state !== S.CONTROL_CENTER_OVERLAY && state !== S.CONTROL_CENTER_OPENING) return false;
-    machine.send(state === S.CONTROL_CENTER_OPENING ? 'CANCEL' : 'PS_SHORT');
+    const alreadyResumed = state === S.GAME_RESUME || state === S.IN_GAME;
+    if (
+      !alreadyResumed &&
+      state !== S.CONTROL_CENTER_OVERLAY &&
+      state !== S.CONTROL_CENTER_OPENING
+    ) {
+      return false;
+    }
+    machine.clearPending();
+    if (!alreadyResumed) {
+      machine.send(state === S.CONTROL_CENTER_OPENING ? 'CANCEL' : 'PS_SHORT');
+      machine.clearPending();
+    }
     playCue('overlayClose');
     updateState({ isOverlayOpen: false });
-    void closeControlCenterVisual();
-    machine.send('RESUMED');
+    void closeControlCenterVisual({ immediate: alreadyResumed });
+    if (machine.state() === S.GAME_RESUME) {
+      machine.send('RESUMED');
+      machine.clearPending();
+    }
     if (notifyMain) invokeMain('game:resume');
     announce('Jogo retomado.');
     return true;
@@ -519,6 +543,14 @@ export const createBootOrchestrator = ({
   const handleButton = (button, isRepeat) => {
     if (isRepeat) return false;
     if (acknowledgeIntro()) return true;
+    /* A burst of PS presses can leave the flag and the machine out of sync;
+       reconcile here so directional/face buttons never get stranded. */
+    if (machine.state() === S.IN_GAME && getState().isOverlayOpen) {
+      updateState({ isOverlayOpen: false });
+      void closeControlCenterVisual({ immediate: true });
+    } else if (controlOverlayActive() && !getState().isOverlayOpen) {
+      revealControlCenter();
+    }
     const state = machine.state();
     const confirm = button === 'a' || button === 'guide';
     if (state === S.BOOT_INTRO || state === S.WAKE_INTRO || state === S.SYSTEM_INITIALIZING || state === S.SHADER_PREPARATION) {

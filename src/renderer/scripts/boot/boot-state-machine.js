@@ -190,6 +190,11 @@ export const createBootStateMachine = ({
     elapsed: () => now() - enteredAt,
     history: () => [...history],
     pending: () => pending.map((entry) => ({ ...entry })),
+    clearPending: () => {
+      const cleared = pending.length;
+      pending.length = 0;
+      return cleared;
+    },
     can,
     send,
     setCritical: (value) => {

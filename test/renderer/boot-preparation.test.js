@@ -98,6 +98,22 @@ describe('boot state machine', () => {
     assert.equal(machine.pending().length, 0);
   });
 
+  it('clearPending drops buffered control events before they can leak', () => {
+    const clock = makeClock();
+    const machine = createBootStateMachine({
+      now: clock.now,
+      minDwellMs: { BOOT_INTRO: 320 },
+    });
+    machine.send('BOOT');
+    machine.send('SKIP');
+    assert.equal(machine.pending().length, 1);
+    assert.equal(machine.clearPending(), 1);
+    assert.equal(machine.pending().length, 0);
+    clock.advance(400);
+    machine.send('INTRO_DONE');
+    assert.equal(machine.state(), S.SYSTEM_INITIALIZING);
+  });
+
   it('allows the session reveal after a skip lands directly in USER_SESSION_READY', () => {
     const clock = makeClock();
     const machine = createBootStateMachine({

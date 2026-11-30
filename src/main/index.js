@@ -372,6 +372,8 @@ const startInput = () => {
   /* Short PS opens the control center; a long hold opens the power menu.
      The hold timer uses a monotonic clock and is cancelled on release. */
   const guideHoldMs = Math.max(400, Number(getConfig().psLongPressMs) || 620);
+  const guideCooldownMs = 280;
+  let lastGuideActionAt = Number.NEGATIVE_INFINITY;
   let guidePress = null;
   const clearGuidePress = () => {
     if (guidePress?.timer) clearTimeout(guidePress.timer);
@@ -380,6 +382,7 @@ const startInput = () => {
   const fireGuideLong = (inGame) => {
     if (!guidePress || guidePress.longFired) return;
     guidePress.longFired = true;
+    lastGuideActionAt = performance.now();
     if (inGame) {
       if (!overlay.isOpen()) overlay.show({ silent: true });
       sendToRenderer('game:ps-long');
@@ -405,6 +408,9 @@ const startInput = () => {
     const press = guidePress;
     clearGuidePress();
     if (press.longFired) return;
+    /* Ignore accidental double taps before they can desync overlay state. */
+    if (performance.now() - lastGuideActionAt < guideCooldownMs) return;
+    lastGuideActionAt = performance.now();
     /* During the launch hold, PS skips straight into the game. */
     if (revealGameNow()) return;
     const action = resolveGuideAction({

@@ -96,7 +96,15 @@ const ensurePcCovers = async () => {
   }
 };
 
+const GUIDE_ROUTE_COOLDOWN_MS = 280;
+let lastGuideRouteAt = Number.NEGATIVE_INFINITY;
+
 const routeButton = (button, isRepeat) => {
+  if (button === 'guide' && !isRepeat) {
+    const now = performance.now();
+    if (now - lastGuideRouteAt < GUIDE_ROUTE_COOLDOWN_MS) return;
+    lastGuideRouteAt = now;
+  }
   triggerClickFx();
   if (button === 'guideLong') {
     bootOrchestrator.handlePsLong();
