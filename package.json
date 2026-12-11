@@ -21,7 +21,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --test",
-    "check": "npm run lint && npm run format:check && npm test"
+    "check": "npm run lint && npm run format:check && npm test",
+    "release": "node build/prepare-release.cjs && set NODE_OPTIONS=--max-old-space-size=4096 && electron-builder --win nsis --publish always"
   },
   "build": {
     "appId": "local.ps5interface.launcher",
@@ -68,10 +69,19 @@
       "createStartMenuShortcut": true,
       "deleteAppDataOnUninstall": false
     },
-    "afterPack": "build/after-pack.cjs"
+    "afterPack": "build/after-pack.cjs",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "felipeAguiarCode",
+        "repo": "PS5EmuShell",
+        "releaseType": "release"
+      }
+    ]
   },
   "dependencies": {
     "7zip-bin": "^5.2.0",
+    "electron-updater": "^6.8.11",
     "koffi": "^3.3.3",
     "node-hid": "^3.4.0"
   },

@@ -61,6 +61,7 @@ import {
   sendGameWindowToBack,
 } from './system/game-window.js';
 import { stopPerfMonitor } from './system/perf-monitor.js';
+import { initAutoUpdater } from './system/auto-updater.js';
 import { createGameOverlay } from './window/game-overlay.js';
 import { makeGameShortcutToggle, unregisterAllShortcuts } from './window/keyboard-shortcuts.js';
 import {
@@ -497,6 +498,7 @@ app.whenReady().then(async () => {
   registerIpc();
   startInput();
   await openMainWindow();
+  initAutoUpdater({ sendToRenderer });
   rescanLibrary().catch((error) => console.error('Library rescan failed', error));
   shortcutScanner.start();
   /* Icon extraction/wallpaper probing is background work: keep the window,

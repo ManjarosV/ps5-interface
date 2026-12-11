@@ -31,6 +31,8 @@ export const startGamepadFallback = (handleButton) => {
     const now = performance.now();
     for (const button of heldButtons) {
       if (!previousButtons.has(button)) {
+        /* Guide/PS is handled by main (long-press aware). Avoid double-fire. */
+        if (button === 'guide') continue;
         repeatTimers.set(button, { nextAt: now + REPEAT_FIRST_DELAY_MS, repeatCount: 0 });
         handleButton(button, false);
         continue;

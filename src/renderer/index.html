@@ -260,14 +260,14 @@
       </div>
     </div>
 
-    <div id="session-intro" role="status" data-phase="enter">
-      <div class="si-halo" aria-hidden="true"></div>
-      <div class="si-rays" aria-hidden="true"></div>
-      <div class="si-rings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="si-bokeh" aria-hidden="true"></div>
-      <svg class="si-mark" aria-hidden="true"><use href="#ps-logo"></use></svg>
-      <p class="si-message">Inicializando interface</p>
-      <div class="si-sweep" aria-hidden="true"></div>
+    <div id="session-intro" role="status" data-phase="wake">
+      <div class="si-stage">
+        <div class="si-glow" aria-hidden="true"></div>
+        <div class="si-mark" aria-hidden="true">
+          <img class="si-logo" src="img/ps-logo-white.svg" alt="" draggable="false" />
+        </div>
+      </div>
+      <p class="si-message" id="si-status">Inicializando interface</p>
     </div>
 
     <div id="prep-panel" class="hidden" role="status" aria-live="polite">

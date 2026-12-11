@@ -588,6 +588,17 @@ export const createBootOrchestrator = ({
     ) {
       return false;
     }
+    const wasOverlay =
+      state === S.CONTROL_CENTER_OVERLAY || state === S.CONTROL_CENTER_OPENING;
+    if (wasOverlay) {
+      machine.clearPending();
+      machine.send(state === S.CONTROL_CENTER_OPENING ? 'CANCEL' : 'PS_SHORT');
+      machine.clearPending();
+      if (machine.state() === S.GAME_RESUME) {
+        machine.send('RESUMED');
+        machine.clearPending();
+      }
+    }
     updateState({ isOverlayOpen: false });
     void closeControlCenterVisual({ immediate: true });
     hideConsoleTransition();
