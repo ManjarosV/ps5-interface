@@ -74,7 +74,7 @@
       {
         "provider": "github",
         "owner": "ManjarosV",
-        "repo": "PS5EmuShell",
+        "repo": "ps5-interface",
         "releaseType": "release"
       }
     ]
