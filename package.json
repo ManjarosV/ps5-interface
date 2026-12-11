@@ -1,7 +1,7 @@
 {
   "name": "ps5-emu-shell",
   "productName": "PS5 Emu Shell",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "description": "Launcher de emuladores estilo PS5, controlado por controle (Xbox/XInput, DualShock 4 e DualSense)",
   "type": "module",
   "main": "src/main/index.js",
@@ -62,12 +62,23 @@
     },
     "nsis": {
       "oneClick": false,
-      "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "PS5 Interface",
-      "createDesktopShortcut": true,
+      "allowElevation": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
-      "deleteAppDataOnUninstall": false
+      "shortcutName": "PS5 Interface",
+      "uninstallDisplayName": "PS5 Interface",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/installerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerIcon": "src/ps5-interface-icon.ico",
+      "uninstallerIcon": "src/ps5-interface-icon.ico",
+      "runAfterFinish": true,
+      "menuCategory": false,
+      "artifactName": "PS5-Interface-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
     },
     "afterPack": "build/after-pack.cjs",
     "publish": [

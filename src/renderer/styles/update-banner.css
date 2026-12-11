@@ -1,0 +1,152 @@
+/* Update banner — minimal purple, PS5-like */
+#update-banner {
+  position: fixed;
+  right: 26px;
+  bottom: 28px;
+  width: min(420px, calc(100vw - 52px));
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 18px 16px 16px;
+  border-radius: 16px;
+  color: #f5f3ff;
+  background: linear-gradient(180deg, rgba(44, 26, 78, 0.96), rgba(24, 18, 42, 0.96));
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.55), 0 0 0 1px rgba(124, 92, 255, 0.12) inset;
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  z-index: 120;
+  overflow: hidden;
+  transform-origin: bottom right;
+}
+#update-banner.hidden { display: none; }
+
+#update-banner.enter {
+  animation: ub-in 420ms cubic-bezier(.16,.84,.24,1) both;
+}
+#update-banner.leave {
+  animation: ub-out 260ms cubic-bezier(.4,0,1,1) both;
+}
+@keyframes ub-in {
+  from { opacity: 0; transform: translateY(18px) scale(.96); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes ub-out {
+  from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  to   { opacity: 0; transform: translateY(14px) scale(.96); filter: blur(4px); }
+}
+
+.ub-glow {
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(168, 130, 255, 0.55), rgba(124, 92, 255, 0.0) 68%);
+  filter: blur(2px);
+  pointer-events: none;
+  animation: ub-glow 4.5s ease-in-out infinite alternate;
+}
+@keyframes ub-glow {
+  from { transform: translate(0,0) scale(1); opacity: .8; }
+  to   { transform: translate(-14px,10px) scale(1.12); opacity: 1; }
+}
+
+.ub-icon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #e9ddff;
+  background: linear-gradient(180deg, rgba(155, 123, 255, 0.32), rgba(124, 92, 255, 0.14));
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  box-shadow: 0 6px 18px rgba(124, 92, 255, 0.25);
+}
+.ub-icon svg { width: 22px; height: 22px; display: block; }
+
+.ub-body { min-width: 0; flex: 1; }
+.ub-kicker {
+  margin: 0 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+.ub-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f5f3ff;
+  letter-spacing: .01em;
+}
+.ub-text {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(233, 226, 255, 0.72);
+}
+
+.ub-progress {
+  display: none;
+  margin-top: 12px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  overflow: hidden;
+  position: relative;
+}
+.ub-progress.show { display: block; }
+.ub-progress i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c5cff, #c084fc, #7c5cff);
+  background-size: 200% 100%;
+  box-shadow: 0 0 14px rgba(168, 130, 255, 0.7);
+  transition: width 220ms ease;
+  animation: ub-bar 1.4s linear infinite;
+}
+@keyframes ub-bar {
+  from { background-position: 0% 0; }
+  to   { background-position: 200% 0; }
+}
+
+.ub-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+}
+.ub-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+}
+.ub-btn:hover { transform: translateY(-1px); }
+.ub-btn:active { transform: translateY(0); }
+.ub-btn.primary {
+  color: #fff;
+  background: linear-gradient(180deg, #8b6dff, #6d4de8);
+  box-shadow: 0 8px 20px rgba(109, 77, 232, 0.35);
+}
+.ub-btn.primary:hover {
+  background: linear-gradient(180deg, #9a7fff, #7a5af2);
+  box-shadow: 0 10px 24px rgba(124, 92, 255, 0.45);
+}
+.ub-btn.ghost {
+  color: #d7ccff;
+  background: rgba(255,255,255,0.06);
+}
+.ub-btn.ghost:hover { background: rgba(255,255,255,0.1); color: #fff; }

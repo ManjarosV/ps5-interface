@@ -1,10 +1,11 @@
 import { bootOrchestrator } from '../boot/boot-orchestrator.js';
-import { listenToMain } from '../core/api.js';
+import { invokeMain, listenToMain } from '../core/api.js';
 import { runCommand } from '../core/commands.js';
 import { getState, updateState } from '../core/store.js';
 import { blackoutConsoleTransition } from '../ui/console-transition.js';
 import { isModalOpen } from '../ui/modal.js';
 import { showToast } from '../ui/toast.js';
+import { createUpdateBanner } from '../ui/update-banner.js';
 import { handleGameState, showResumeCover } from '../views/game/game-session.js';
 import { createPcCover } from '../views/pc-games/pc-cover.js';
 import { setGames, updateGameArt } from '../views/shell/library-data.js';
@@ -45,7 +46,10 @@ const handlePadsChanged = (pads) => {
   }
 };
 
+let updateBanner;
+
 export const bindMainEvents = (handleButton) => {
+  updateBanner = updateBanner || createUpdateBanner({ invokeMain });
   listenToMain('input', ({ button, repeat }) => handleButton(button, repeat));
   listenToMain('library', (games) => setGames(games));
   listenToMain('game:state', (gameState) => {
@@ -99,4 +103,7 @@ export const bindMainEvents = (handleButton) => {
   listenToMain('pads:changed', handlePadsChanged);
   listenToMain('pads:active', (padType) => runCommand('setPadType', padType));
   listenToMain('pads:state', (padState) => runCommand('handlePadState', padState));
+  listenToMain('update:status', (payload) => updateBanner?.handle(payload));
+  // check once on boot (main also checks, but this guarantees renderer gets current state)
+  invokeMain('update:status').then((s) => updateBanner?.handle(s)).catch(() => {});
 };
