@@ -5,7 +5,7 @@
   "description": "Launcher de emuladores estilo PS5, controlado por controle (Xbox/XInput, DualShock 4 e DualSense)",
   "type": "module",
   "main": "src/main/index.js",
-  "author": "Felipe Aguiar",
+  "author": "ManjarosV",
   "license": "MIT",
   "engines": {
     "node": ">=20"
@@ -73,7 +73,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "felipeAguiarCode",
+        "owner": "ManjarosV",
         "repo": "PS5EmuShell",
         "releaseType": "release"
       }
